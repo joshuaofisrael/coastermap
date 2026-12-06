@@ -657,7 +657,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Big Thunder Mountain](https://coastermap.com/parks/disneyland-paris/big-thunder-mountain/): min height 102 cm
   - [Indiana Jones and the Temple of Peril](https://coastermap.com/parks/disneyland-paris/indiana-jones-and-the-temple-of-peril/): min height 140 cm
   - [Star Wars Hyperspace Mountain: Rebel Mission](https://coastermap.com/parks/disneyland-paris/star-wars-hyperspace-mountain-rebel-mission/): min height 120 cm
-  - [Casey Jr., le Petit Train du Cirque](https://coastermap.com/parks/disneyland-paris/casey-jr-le-petit-train-du-cirque/)
+  - [Casey Jr., le Petit Train du Cirque](https://coastermap.com/parks/disneyland-paris/casey-jr-le-petit-train-du-cirque/): database facts only, withheld from the search index
 - [Disney Adventure World](https://coastermap.com/parks/disney-adventure-world/): 2 coasters
   - [RC Racer](https://coastermap.com/parks/disney-adventure-world/rc-racer/): min height 120 cm
   - [Avengers Assemble: Flight Force](https://coastermap.com/parks/disney-adventure-world/avengers-assemble-flight-force/): min height 120 cm
@@ -673,7 +673,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Wicked](https://coastermap.com/parks/lagoon/wicked/): min height 50 in
   - [Bombora](https://coastermap.com/parks/lagoon/bombora/): min height 48 in
 - [Silverwood Theme Park](https://coastermap.com/parks/silverwood/): 7 coasters
-  - [Tiny Toot](https://coastermap.com/parks/silverwood/tiny-toot/)
+  - [Tiny Toot](https://coastermap.com/parks/silverwood/tiny-toot/): database facts only, withheld from the search index
   - [Tremors](https://coastermap.com/parks/silverwood/tremors/): min height 48 in
   - [Aftershock](https://coastermap.com/parks/silverwood/aftershock/): min height 54 in
   - [Krazy Koaster](https://coastermap.com/parks/silverwood/krazy-koaster/): min height 48 in
@@ -797,7 +797,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Green Lantern Coaster](https://coastermap.com/parks/warner-bros-movie-world/green-lantern-coaster/): min height 140 cm
   - [DC Rivals HyperCoaster](https://coastermap.com/parks/warner-bros-movie-world/dc-rivals-hypercoaster/): min height 130 cm
   - [Kansas Twister](https://coastermap.com/parks/warner-bros-movie-world/kansas-twister/)
-  - [Flight of the Wicked Witch](https://coastermap.com/parks/warner-bros-movie-world/flight-of-the-wicked-witch/)
+  - [Flight of the Wicked Witch](https://coastermap.com/parks/warner-bros-movie-world/flight-of-the-wicked-witch/): database facts only, withheld from the search index
   - [Flash: Speed Force](https://coastermap.com/parks/warner-bros-movie-world/flash-speed-force/)
   - [Road Runner Roller Coaster](https://coastermap.com/parks/warner-bros-movie-world/road-runner-roller-coaster/): min height 120 cm
 - [Dreamworld](https://coastermap.com/parks/dreamworld/): 5 coasters
@@ -885,7 +885,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Twister](https://coastermap.com/parks/grona-lund/twister/): min height 120 cm
   - [Monster](https://coastermap.com/parks/grona-lund/monster/): min height 140 cm
 - [Tivoli Gardens](https://coastermap.com/parks/tivoli-gardens/): 4 coasters
-  - [Mælkevejen](https://coastermap.com/parks/tivoli-gardens/maelkevejen/)
+  - [Mælkevejen](https://coastermap.com/parks/tivoli-gardens/maelkevejen/): database facts only, withheld from the search index
   - [Kamelen](https://coastermap.com/parks/tivoli-gardens/kamelen/): min height 120 cm
   - [Rutschebanen](https://coastermap.com/parks/tivoli-gardens/rutschebanen/)
   - [Dæmonen](https://coastermap.com/parks/tivoli-gardens/daemonen/): min height 132 cm
@@ -1151,7 +1151,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Elf](https://coastermap.com/parks/hirakata-park/elf/): min height 110 cm
   - [Fantastic Coaster Rowdy](https://coastermap.com/parks/hirakata-park/fantastic-coaster-rowdy/)
   - [Red Falcon](https://coastermap.com/parks/hirakata-park/red-falcon/): min height 120 cm
-  - [Korottruck](https://coastermap.com/parks/hirakata-park/korottruck/)
+  - [Korottruck](https://coastermap.com/parks/hirakata-park/korottruck/): database facts only, withheld from the search index
 - [Plopsaland De Panne](https://coastermap.com/parks/plopsaland-de-panne/): 6 coasters
   - [K3 Roller Skater](https://coastermap.com/parks/plopsaland-de-panne/k3-roller-skater/): min height 120 cm
   - [#LikeMe Coaster](https://coastermap.com/parks/plopsaland-de-panne/likeme-coaster/): min height 120 cm
@@ -1254,7 +1254,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Shock](https://coastermap.com/parks/magicland/shock/): min height 130 cm
   - [Cagliostro](https://coastermap.com/parks/magicland/cagliostro/): min height 120 cm
 - [Freizeit-Land Geiselwind](https://coastermap.com/parks/freizeit-land-geiselwind/): 8 coasters
-  - [Silverpony Express](https://coastermap.com/parks/freizeit-land-geiselwind/silverpony-express/)
+  - [Silverpony Express](https://coastermap.com/parks/freizeit-land-geiselwind/silverpony-express/): database facts only, withheld from the search index
   - [Doggy Dog](https://coastermap.com/parks/freizeit-land-geiselwind/doggy-dog/): min height 105 cm
   - [Cobra](https://coastermap.com/parks/freizeit-land-geiselwind/cobra/): min height 130 cm
   - [Drachenhöhle](https://coastermap.com/parks/freizeit-land-geiselwind/drachenhohle/): min height 120 cm
@@ -1269,7 +1269,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Barnyard Whirl](https://coastermap.com/parks/pleasurewood-hills/barnyard-whirl/)
   - [Egg-Spress](https://coastermap.com/parks/pleasurewood-hills/egg-spress/): min height 125 cm
 - [Gulliver's Land](https://coastermap.com/parks/gullivers-land/): 4 coasters
-  - [Crazy Mouse](https://coastermap.com/parks/gullivers-land/crazy-mouse/)
+  - [Crazy Mouse](https://coastermap.com/parks/gullivers-land/crazy-mouse/): database facts only, withheld from the search index
   - [Runaway Train](https://coastermap.com/parks/gullivers-land/runaway-train/): min height 120 cm
   - [Grand Prix Racers](https://coastermap.com/parks/gullivers-land/grand-prix-racers/): min height 120 cm
   - [Wriggler](https://coastermap.com/parks/gullivers-land/wriggler/): min height 120 cm
@@ -1323,7 +1323,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Hankatten](https://coastermap.com/parks/bonbon-land/hankatten/): min height 130 cm
   - [Viktor Vandorm](https://coastermap.com/parks/bonbon-land/viktor-vandorm/): min height 120 cm
 - [Tivoli Friheden](https://coastermap.com/parks/tivoli-friheden/): 4 coasters
-  - [Dragen](https://coastermap.com/parks/tivoli-friheden/dragen/)
+  - [Dragen](https://coastermap.com/parks/tivoli-friheden/dragen/): database facts only, withheld from the search index
   - [Tyfonen](https://coastermap.com/parks/tivoli-friheden/tyfonen/): min height 120 cm
   - [Bisværmen](https://coastermap.com/parks/tivoli-friheden/bisvaermen/): min height 120 cm
   - [Vindfald](https://coastermap.com/parks/tivoli-friheden/vindfald/): min height 125 cm
@@ -1570,7 +1570,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Big Boom](https://coastermap.com/parks/nasu-highland/big-boom/): min height 120 cm
   - [Spinturn Coaster](https://coastermap.com/parks/nasu-highland/spinturn-coaster/): min height 135 cm
   - [Shinpi](https://coastermap.com/parks/nasu-highland/shinpi/)
-  - [Woopy Coaster](https://coastermap.com/parks/nasu-highland/woopy-coaster/)
+  - [Woopy Coaster](https://coastermap.com/parks/nasu-highland/woopy-coaster/): database facts only, withheld from the search index
 - [Himeji Central Park](https://coastermap.com/parks/himeji-central-park/): 6 coasters
   - [Diavlo](https://coastermap.com/parks/himeji-central-park/diavlo/): min height 140 cm
   - [Labyrinth](https://coastermap.com/parks/himeji-central-park/labyrinth/): min height 130 cm
@@ -1587,7 +1587,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
   - [Dragon King](https://coastermap.com/parks/hokkaido-greenland/dragon-king/): min height 120 cm
   - [GO-ON](https://coastermap.com/parks/hokkaido-greenland/go-on/): min height 115 cm
   - [Wani Wani Coaster](https://coastermap.com/parks/hokkaido-greenland/wani-wani-coaster/): min height 120 cm
-  - [Torokko Coaster](https://coastermap.com/parks/hokkaido-greenland/torokko-coaster/)
+  - [Torokko Coaster](https://coastermap.com/parks/hokkaido-greenland/torokko-coaster/): database facts only, withheld from the search index
 - [Yokohama Cosmoworld](https://coastermap.com/parks/yokohama-cosmoworld/): 3 coasters
   - [Diving Coaster: Vanish](https://coastermap.com/parks/yokohama-cosmoworld/diving-coaster-vanish/): min height 120 cm
   - [Spinning Coaster](https://coastermap.com/parks/yokohama-cosmoworld/spinning-coaster/): min height 140 cm
@@ -1745,7 +1745,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
 - [Enakyo Wonderland](https://coastermap.com/parks/enakyo-wonderland/): 3 coasters
   - [Camel Coaster](https://coastermap.com/parks/enakyo-wonderland/camel-coaster/): min height 110 cm
   - [Jungle Coaster](https://coastermap.com/parks/enakyo-wonderland/jungle-coaster/): min height 110 cm
-  - [Cycle Coaster](https://coastermap.com/parks/enakyo-wonderland/cycle-coaster/)
+  - [Cycle Coaster](https://coastermap.com/parks/enakyo-wonderland/cycle-coaster/): database facts only, withheld from the search index
 - [Kingoland](https://coastermap.com/parks/kingoland/): 4 coasters
   - [Apollo Steamrocket](https://coastermap.com/parks/kingoland/apollo-steamrocket/): min height 130 cm
   - [Speed Chenille](https://coastermap.com/parks/kingoland/speed-chenille/): min height 130 cm

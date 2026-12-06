@@ -1,0 +1,15 @@
+# Coaster pages withheld from the search index.
+# Reason: no official height rule, no track layout (elements, restraints or trains), and no relocation note.
+# The HTML stays at the public path. Do not delete these pages.
+
+/parks/disneyland-paris/casey-jr-le-petit-train-du-cirque/
+/parks/enakyo-wonderland/cycle-coaster/
+/parks/freizeit-land-geiselwind/silverpony-express/
+/parks/gullivers-land/crazy-mouse/
+/parks/hirakata-park/korottruck/
+/parks/hokkaido-greenland/torokko-coaster/
+/parks/nasu-highland/woopy-coaster/
+/parks/silverwood/tiny-toot/
+/parks/tivoli-friheden/dragen/
+/parks/tivoli-gardens/maelkevejen/
+/parks/warner-bros-movie-world/flight-of-the-wicked-witch/

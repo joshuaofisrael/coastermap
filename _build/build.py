@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Coaster Map static site builder. Run from repo root: python3 _build/build.py"""
 import os, json, html, datetime, re, sys
+from urllib.parse import urlparse
 sys.path.insert(0, os.path.dirname(__file__))
 from data import load, CHECKED, slugify
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -8,6 +9,9 @@ BASE_URL = "https://coastermap.com/"
 BRAND = "Coaster Map"
 TODAY = "2026-11-10"
 BATCH = "2026-11-19"  # sitemap lastmod for pages materially changed in today's SEO batch
+STALE_AFTER_DAYS = 90  # height rule sets older than this on the build day show a fresh-check alert; the figures stay until re-read
+FRESHNESS_SHIPPED = "2026-12-06"
+BUILD_DATE = datetime.date.today()
 INDEXNOW_KEY = "fe204aafdcd4bf6d890c7776842749c0"
 CF_BEACON_TOKEN = "eac63f2b5dbc4539a2d95249baab6472"  # shared JI Ventures Analytics 2 token, requestHost match (both CF accounts at site limit)
 GSC_TOKEN = ""  # Search Console HTML tag content, optional (Domain property via DNS TXT preferred)
@@ -79,9 +83,9 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, extra_head="", modif
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
-<meta name="robots" content="{"noindex" if noindex else "index, follow, max-image-preview:large"}">
+<meta name="robots" content="{"noindex, follow" if noindex else "index, follow, max-image-preview:large"}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{url('/og.png')}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=3">{gsc}{extra_head}{ldhtml}{ADSENSE_HEAD}{GA4_HEAD}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=4">{gsc}{extra_head}{ldhtml}{ADSENSE_HEAD}{GA4_HEAD}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/">{LOGO}<span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{bc}{body}<!-- ad-slot: below-content (reserved for future use; no ad code) -->{signup_box()}</main>
@@ -89,7 +93,7 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, extra_head="", modif
 <section class="contact-us" aria-labelledby="contact-us"><h2 id="contact-us">Contact us</h2><p>Corrections, questions or a park you want next? Use our <a href="/contact/">contact form</a>.</p></section>
 <p class="flinks"><a href="/about/">About</a> | <a href="/methodology/">Sources and methods</a> | <a href="/terms/">Terms of use</a> | <a href="/privacy/">Privacy</a> | <a href="/disclaimer/">Disclaimer</a> | <a href="/image-policy/">Image policy</a> | <a href="/ad-disclosure/">Advertising disclosure</a> | <a href="/copyright/">Copyright and DMCA</a> | <a href="/credits/">Credits</a> | <a href="/contact/">Contact</a></p>
 {f'<p class="legal-line">{LEGAL_LINE}</p>' if legal else ''}</div></footer>
-<script src="/assets/site.js?v=3" defer></script>{beacon}
+<script src="/assets/site.js?v=4" defer></script>{beacon}
 </body></html>'''
 
 # ---------- helpers ----------
@@ -128,9 +132,11 @@ def check_another_box(current=None, extra=()):
             '<p>Compare nearby lists, or enter an exact height in the checker:</p>'
             f'<p class="ca-links">{" · ".join(opts)}</p></aside>')
 def cite_dataset_box():
+    old, new = checked_bounds(ALL)
+    span = old if old == new else f"{old} to {new}"
     return (f'<aside class="cite-box" aria-labelledby="cite-h"><h2 id="cite-h">Cite this dataset</h2>'
             f'<p>Coaster Map editorial team. &ldquo;Official roller coaster height requirements.&rdquo; '
-            f'{BRAND}, compiled from each park&rsquo;s official ride pages, last verified {CHECKED}. '
+            f'{BRAND}, compiled from each park&rsquo;s official ride pages, last verified {span}. '
             f'<a href="{url("/height-checker/")}">{url("/height-checker/")}</a>. '
             f'Download: <a href="{HEIGHTS_CSV}">CSV of every verified ride-alone and companion rule</a> '
             f'(park, ride, heights, official source URL, last verified).</p>'
@@ -153,11 +159,12 @@ def write_heights_csv():
             h["acc_max"] if h.get("acc_max") is not None else "",
             unit if h.get("acc_min") is not None else "",
             src, c.get("checked") or p.get("checked") or CHECKED,
+            "needs_fresh_check" if rule_stale(c.get("checked") or p.get("checked") or CHECKED) else "current",
         ])
     rows.sort(key=lambda r: (r[0].lower(), r[1].lower()))
     with open(fp, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["park", "ride", "ride_alone_height", "ride_alone_unit", "companion_min", "companion_max", "companion_unit", "official_source_url", "last_verified"])
+        w.writerow(["park", "ride", "ride_alone_height", "ride_alone_unit", "companion_min", "companion_max", "companion_unit", "official_source_url", "last_verified", "freshness"])
         w.writerows(rows)
     return len(rows)
 def ft(v): return f"{v:,} ft" if isinstance(v, int) else (f"{v} ft" if v is not None else None)
@@ -187,6 +194,101 @@ def hr_text(c, short=False):
         s += f'; {rngs(h)} may ride with a companion' if not short else f' ({hshort(h, "acc_min")} with a companion)'
     return s
 def src_link(s): return f'<a href="{s[1]}" rel="nofollow noopener" target="_blank">{E(s[0])}</a>'
+def parse_checked(d):
+    return datetime.datetime.strptime(d, "%d %b %Y").date()
+def rule_age_days(checked):
+    return (BUILD_DATE - parse_checked(checked)).days
+def rule_stale(checked):
+    return bool(checked) and rule_age_days(checked) > STALE_AFTER_DAYS
+def checked_bounds(cs):
+    dated = [(parse_checked(c["checked"]), c["checked"]) for c in cs if c.get("hr") and c.get("checked")]
+    if not dated: return None, None
+    dated.sort()
+    return dated[0][1], dated[-1][1]
+def stale_alert(checked, what="These height rules", plural=True):
+    if not checked or not rule_stale(checked): return ""
+    verb, need = ("were", "they need") if plural else ("was", "it needs")
+    return (f'<p class="stale-alert" role="status">{what} {verb} last checked on {E(checked)}. '
+            f'That is more than {STALE_AFTER_DAYS} days ago, so {need} a fresh check. '
+            f'Confirm every figure on the official source before you travel. '
+            f'The numbers on this page have not been refreshed.</p>')
+def freshness_note(cs):
+    old, new = checked_bounds(cs)
+    if not old: return ""
+    note = (f'<p class="rule-cite">The oldest check behind these height figures is {E(old)}. '
+            f'The newest is {E(new)}. Each coaster page names the official park source.</p>')
+    seen, names = set(), []
+    for c in cs:
+        if c.get("hr") and c.get("checked") and rule_stale(c["checked"]) and c["park"] not in seen:
+            seen.add(c["park"]); names.append(c["park_name"])
+    if names:
+        note += (f'<p class="stale-alert" role="status">Rule sets for {andlist(E(n) for n in sorted(names))} were last checked more than {STALE_AFTER_DAYS} days ago. '
+                 f'Confirm those figures on the park pages before you travel. The numbers on this page have not been refreshed.</p>')
+    return note
+def source_summary(p, srcs):
+    if len(srcs) <= 4: return "<br>".join(src_link(s) for s in srcs)
+    hosts = []
+    for s in srcs:
+        h = urlparse(s[1]).netloc
+        if h not in hosts: hosts.append(h)
+    if len(hosts) == 1:
+        return (f'<a href="{E(p["official"])}" rel="nofollow noopener" target="_blank">{E(p["name"])} official ride pages</a> '
+                f'({len(srcs)} pages on {E(hosts[0])}). Each coaster page links the exact page.')
+    return (f'<a href="{E(p["official"])}" rel="nofollow noopener" target="_blank">{E(p["name"])} official pages</a> '
+            f'({len(srcs)} sources). Each coaster page links the exact page.')
+def rule_cite(c):
+    h = c.get("hr")
+    if not h or not h.get("src"): return ""
+    return (f'<p class="rule-cite">Official source: {src_link(h["src"])}. Checked on {E(c["checked"])}.</p>'
+            + stale_alert(c["checked"], "This height rule", plural=False))
+def coaster_utility(c):
+    """Official restriction, ride layout, or a sourced relocation. A title plus database stats does not count."""
+    if c.get("hr"): return "restriction"
+    dx = c.get("dx") or {}
+    if dx.get("elements") or dx.get("restraints") or dx.get("arrangement") or c.get("per_train"): return "layout"
+    rel = [r for r in (dx.get("relocations") or []) if r and r[0] != c.get("park_name")]
+    if rel: return "sourced-note"
+    return None
+def rule_set_rows():
+    rows = []
+    for p in PARKS:
+        srcs, seen, n = [], set(), 0
+        for c in p["coasters"]:
+            if not c.get("hr"): continue
+            n += 1
+            key = tuple(c["hr"]["src"])
+            if key not in seen:
+                seen.add(key); srcs.append(c["hr"]["src"])
+        if not n: continue
+        stale = rule_stale(p["checked"])
+        rows.append((p, srcs, n, stale, "Needs a fresh check" if stale else "Current"))
+    rows.sort(key=lambda r: r[0]["name"].lower())
+    return rows
+def rule_set_table():
+    body = ""
+    for p, srcs, n, stale, status in rule_set_rows():
+        body += (f'<tr><th scope="row"><a href="/parks/{p["slug"]}/">{E(p["name"])}</a></th>'
+                 f'<td data-v="{parse_checked(p["checked"]).isoformat()}">{E(p["checked"])}</td>'
+                 f'<td data-v="{1 if stale else 0}">{status}</td>'
+                 f'<td data-v="{n}">{n}</td><td>{source_summary(p, srcs)}</td></tr>')
+    return ('<div class="tablewrap"><table class="list sortable"><thead><tr>'
+            '<th scope="col">Park</th><th scope="col">Checked on</th><th scope="col">Status</th>'
+            '<th scope="col">Rules on file</th><th scope="col">Official source</th>'
+            f'</tr></thead><tbody>{body}</tbody></table></div>')
+def write_stub_archive():
+    stubs = [c for c in ALL if coaster_utility(c) is None]
+    d = os.path.join(ROOT, "_archive")
+    os.makedirs(d, exist_ok=True)
+    lines = [
+        "# Coaster pages withheld from the search index.",
+        "# Reason: no official height rule, no track layout (elements, restraints or trains), and no relocation note.",
+        "# The HTML stays at the public path. Do not delete these pages.",
+        "",
+    ]
+    for c in sorted(stubs, key=lambda c: (c["park"], c["slug"])):
+        lines.append(coaster_path(c))
+    open(os.path.join(d, "stub-coasters.txt"), "w").write("\n".join(lines) + "\n")
+    return stubs
 def rcdb_link(c): return f'<a href="{c["rcdb_url"]}" rel="nofollow noopener" target="_blank">RCDB entry for {E(c["rcdb_name"])}</a>'
 def coaster_path(c): return f'/parks/{c["park"]}/{c["slug"]}/'
 def park_of(c): return next(p for p in PARKS if p["slug"] == c["park"])
@@ -424,6 +526,8 @@ def coaster_page(c):
     p = park_of(c)
     path = coaster_path(c)
     h = c["hr"]
+    stub = coaster_utility(c) is None
+    stub_note = ('<!-- index-policy: stub --><p class="note">This page lists database facts only. It stays out of the search index until it has an official height rule, a track layout, or sourced notes.</p>' if stub else "")
     lab, isent = intensity(c)
     answer = []
     if h: answer.append(f'<strong>Height requirement: {hs(h)}</strong>' + (f', or {rngs(h)} with {E(p.get("companion") or "a companion")}' if h.get("acc_min") else "") + (f', maximum {hs(h, "max")}' if h.get("max") else ""))
@@ -446,6 +550,7 @@ def coaster_page(c):
     mp = map_block([c], 300, "map") if c["lat"] else ""
     body = f'''<article class="coaster"><h1>{E(c["name"])}</h1><p class="sub">{E(p["name"])} · {E(p["loc"])}</p>{byline(c["checked"])}
 <p class="answer">{"; ".join(answer)}.</p>
+{stub_note}{rule_cite(c)}
 <p>{describe(c)}</p>
 {feel_html(c)}
 {specs_html(c)}
@@ -483,7 +588,7 @@ def coaster_page(c):
            "containedInPlace": {"@type": "AmusementPark", "name": p["name"], "url": p["official"]},
            **({"geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}} if c["lat"] else {}),
            "publisher": {"@type": "Organization", "name": BRAND, "url": BASE_URL}}, faq_ld(faqs)]
-    write(path, page(path, title, desc, body, ld, [("/", "Home"), ("/parks/", "Parks"), (f'/parks/{p["slug"]}/', p["name"]), (path, c["name"])], LEAFLET_HEAD if c["lat"] else "", modified=iso_day(c["checked"])))
+    write(path, page(path, title, desc, body, ld, [("/", "Home"), ("/parks/", "Parks"), (f'/parks/{p["slug"]}/', p["name"]), (path, c["name"])], LEAFLET_HEAD if c["lat"] else "", modified=iso_day(c["checked"]), noindex=stub))
 
 def coaster_table(cs, show_park=False):
     head = "<tr><th scope='col'>Coaster</th>" + ("<th scope='col'>Park</th>" if show_park else "") + "<th scope='col'>Min height</th><th scope='col'>Height</th><th scope='col'>Top speed</th><th scope='col'>Inversions</th><th scope='col'>Intensity</th><th scope='col'>Opened</th></tr>"
@@ -556,9 +661,20 @@ def map_page():
     write("/map/", page("/map/", f"Theme Park Roller Coaster Map | {BRAND}", f"Interactive map of {len(ALL)} roller coasters at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more parks.", body, None, [("/", "Home"), ("/map/", "Coaster map")], LEAFLET_HEAD))
 
 def tool_data():
-    return json.dumps([dict(n=c["name"], p=c["park_name"], ps=c["park"], u=coaster_path(c), min=c["hr"]["min"] if c["hr"] else None,
-        am=c["hr"]["acc_min"] if c["hr"] else None, ax=c["hr"]["acc_max"] if c["hr"] else None, mx=c["hr"]["max"] if c["hr"] else None, mu=("cm" if c["hr"] and metric(c["hr"]) else None),
-        s=c["scale"], i=c["inversions"], h=c["height"], v=c["speed"], y=year(c)) for c in ALL], ensure_ascii=False)
+    sources, index, rides = [], {}, []
+    for c in ALL:
+        si = None
+        if c["hr"] and c["hr"].get("src"):
+            key = (c["hr"]["src"][0], c["hr"]["src"][1])
+            if key not in index:
+                index[key] = len(sources)
+                sources.append({"n": key[0], "u": key[1]})
+            si = index[key]
+        rides.append(dict(n=c["name"], p=c["park_name"], ps=c["park"], u=coaster_path(c), min=c["hr"]["min"] if c["hr"] else None,
+            am=c["hr"]["acc_min"] if c["hr"] else None, ax=c["hr"]["acc_max"] if c["hr"] else None, mx=c["hr"]["max"] if c["hr"] else None, mu=("cm" if c["hr"] and metric(c["hr"]) else None),
+            s=c["scale"], i=c["inversions"], h=c["height"], v=c["speed"], y=year(c),
+            ck=(c["checked"] if c["hr"] else None), si=si, st=(1 if c["hr"] and rule_stale(c["checked"]) else 0)))
+    return json.dumps({"sources": sources, "rides": rides}, ensure_ascii=False)
 
 def height_checker():
     opts = "".join(f'<option value="{p["slug"]}">{E(p["name"])}</option>' for p in PARKS)
@@ -574,25 +690,30 @@ def height_checker():
         ("/guides/can-you-be-too-tall-for-a-roller-coaster/", "Can you be too tall?", "Max"),
         ("/quiz/", "Which coaster should you ride?", "Quiz"),
     ], heading="Keep exploring", hid="hc-end-h")
+    old, new = checked_bounds(ALL)
     body = f'''<h1>Ride height checker: which coasters can my child ride?</h1>
-<p class="answer">Enter your child's height and pick a park. We'll list every coaster they are tall enough for, the ones they can ride with a companion, and the ones to save for next year. Height rules come from official park pages, checked {CHECKED}. The same official figures are also available as a <a href="{HEIGHTS_CSV}">downloadable CSV</a> for citation.</p>
-<form id="hc" class="tool" onsubmit="return false"><div class="row"><label for="hc-h">Height</label><input id="hc-h" type="number" inputmode="decimal" min="20" max="250" step="0.5" required>
+<p class="answer">Enter your child's height and pick a park. The checker lists every coaster they are tall enough for, the ones they can ride with a companion, and the ones to save for next year. Height rules come from official park pages. Each park rule set in the table shows the day it was checked and the official source. The same figures are available as a <a href="{HEIGHTS_CSV}">downloadable CSV</a>.</p>
+<form id="hc" class="tool" data-stale-days="{STALE_AFTER_DAYS}" onsubmit="return false"><div class="row"><label for="hc-h">Height</label><input id="hc-h" type="number" inputmode="decimal" min="20" max="250" step="0.5" required>
 <label for="hc-u" class="vh">Unit</label><select id="hc-u"><option value="in">inches</option><option value="cm">cm</option></select></div>
 <div class="row"><label for="hc-p">Park</label><select id="hc-p"><option value="">All parks</option>{opts}</select></div><button class="btn" type="submit">Check rides</button></form>
 <div id="hc-out" aria-live="polite"></div>
 <p class="note"><strong>Always confirm at the ride.</strong> Parks measure at the entrance, rules change, and a ride can refuse anyone for safety reasons. Coasters with no verified requirement are listed separately so you can ask the park.</p>
+<section aria-labelledby="fresh-h"><h2 id="fresh-h">When each park rule set was checked</h2>
+<p>Every height figure in the checker comes from an official park page. The date is the day that page was read. The oldest check is {E(old)}. The newest check is {E(new)}. A rule set older than {STALE_AFTER_DAYS} days is marked as needing a fresh check. The figures stay as last read. They are not replaced until the official page is read again.</p>
+{rule_set_table()}
+</section>
 {check_another_box()}
 {mid}
 <h2>How height requirements work</h2><p>Each coaster has a minimum height set by the park and the ride maker. Some family coasters let shorter children ride with a companion (an adult or older rider), and a few kiddie coasters also have a maximum height. Our checker uses only those official numbers. For the measuring rules and companion wording, see <a href="/guides/roller-coaster-height-requirements-explained/">height requirements explained</a>.</p>
 {cite_dataset_box()}
 <script type="application/json" id="coaster-data">{tool_data()}</script>'''
     faqs = [("Where is height checked?", "At the ride entrance, by the park's ride team. Rules on footwear and re-measuring vary by park, so ask the ride team if your child is close to the line."),
-            ("Where do these height requirements come from?", f"From each park's official ride pages, ride guides or FAQs (for Universal Orlando parks, Visit Orlando's official coaster guide), all checked {CHECKED}. Each coaster page links its exact source, and our sources and methods page lists them all."),
+            ("Where do these height requirements come from?", f"From each park's official ride pages, ride guides or FAQs (for Universal Orlando parks, Visit Orlando's official coaster guide). The oldest check is {old}. The newest check is {new}. Each coaster page links its exact source, and our sources and methods page lists them all."),
             ("Does the checker work in centimetres?", "Yes. Choose cm or inches. Parks in Europe and Asia publish rules in centimetres, and the checker compares your child's height against that official centimetre figure, so a rider exactly at the line is shown as able to ride in either unit."),
             ("What does ride with a companion mean?", "Some family coasters let a shorter child ride if an adult or older rider sits with them. The checker lists these separately, with the companion height range the park gives. Who counts as a companion (age or height) is set by each park."),
             ("Can I download the height data?", f"Yes. The official height requirements CSV at {url(HEIGHTS_CSV)} lists every coaster we cover with a verified rule: park, ride, ride-alone height, companion range, official source URL and last verified date.")]
     body += faq_html(faqs) + end
-    write("/height-checker/", page("/height-checker/", f"Ride Height Checker: Coasters Your Child Can Ride | {BRAND}", "Enter your child's height in inches or cm and see which roller coasters they can ride at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more.", body, [faq_ld(faqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Coaster Map ride height checker", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url("/height-checker/")}], [("/", "Home"), ("/height-checker/", "Height checker")], modified="2026-11-21"))
+    write("/height-checker/", page("/height-checker/", f"Ride Height Checker: Coasters Your Child Can Ride | {BRAND}", "Enter your child's height in inches or cm and see which roller coasters they can ride at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more.", body, [faq_ld(faqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Coaster Map ride height checker", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url("/height-checker/")}], [("/", "Home"), ("/height-checker/", "Height checker")], modified=FRESHNESS_SHIPPED))
 
 def quiz():
     opts = "".join(f'<option value="{p["slug"]}">{E(p["name"])}</option>' for p in PARKS)
@@ -653,6 +774,7 @@ def _affil():
 def about_legal():
     global AFFIL
     AFFIL = _affil()
+    old_c, new_c = checked_bounds(ALL)
     simple("/about/", f"About {BRAND}", "What Coaster Map is, how we pick and check coaster facts, and what is coming next.", "About Coaster Map", f'''
 <p>Coaster Map is an independent guide to the roller coasters at the world's big theme parks. Our goal is simple: one clear page for every coaster, answering the questions families and thrill seekers actually ask, such as the height requirement, how intense the ride is, and where to sit, plus a map of where each coaster sits in its park.</p>
 <h2>What we cover</h2><p>We now cover {len(PARKS)} parks and {len(ALL)} coasters: {", ".join(p["name"] for p in PARKS[:-1])} and {PARKS[-1]["name"]}. We add parks when we can verify their height rules on official park sources, and we leave out any rule we cannot verify.</p>
@@ -660,11 +782,12 @@ def about_legal():
 <h2>Independence</h2><p>Coaster Map is not affiliated with, endorsed by or sponsored by any park, operator or ride manufacturer. Park and ride names are used only to identify the rides we describe.</p>
 <p>Spotted something out of date? <a href="/contact/">Let us know</a> and we'll check it.</p>''')
     simple("/methodology/", f"Sources and Methods | {BRAND}", "Where Coaster Map's height requirements, ride stats and map positions come from, and how often we check them.", "Sources and methods", f'''
-<h2>Height requirements</h2><p>From official park pages: sixflags.com ride pages for {", ".join(p["name"] for p in PARKS if p["official"].startswith("https://www.sixflags.com"))}; the Enchanted Parks ride pages for Worlds of Fun, Valleyfair, Michigan's Adventure and Mid America Adventure; disneyworld.disney.go.com attraction pages for Magic Kingdom, EPCOT, Disney's Hollywood Studios and Disney's Animal Kingdom; Disneyland Resort attraction pages on disneyparks.disney.go.com for Disneyland Park and Disney California Adventure Park; the Busch Gardens Tampa Bay, Busch Gardens Williamsburg and SeaWorld Orlando roller coaster pages and ride pages, and the SeaWorld San Diego and SeaWorld San Antonio rides pages; dollywood.com, silverdollarcity.com, kennywood.com, lakecompounce.com and holidayworld.com ride pages; and, for Universal Studios Hollywood, the park's official Guide for Rider Safety and Accessibility. Outside North America we use each park's own official pages or guides: Europa-Park, Phantasialand, Efteling, Liseberg, Fuji-Q Highland and Shanghai Disneyland attraction pages; the Alton Towers and Pleasure Beach Resort (Blackpool) height restriction pages; Thorpe Park's official Ride Restrictions Guide; PortAventura World's height requirement pages for PortAventura Park and Ferrari Land; and Tokyo Disney Resort's official FAQ on attractions with height requirements. These parks set their rules in centimetres, so we show the official centimetre figure first with an approximate inch conversion, and the height checker compares your child's height against the rule in its own unit, so there is no rounding error at the line. Where a park adds an age rule or a companion age, we note it on the coaster page. Hersheypark groups rides by height category (for example 42 to 48 in) and its ride pages do not print the numbers, so for Hersheypark we use its official 2026 roller coaster guide on hersheypa.com and list the lowest height category allowed to ride. Where a park sets a companion rule (a shorter child may ride with someone older), we show both heights; companion age rules vary by park, so check at the ride. Universal Orlando's own ride pages could not be read by our checker, so for Epic Universe, Islands of Adventure and Universal Studios Florida we use Visit Orlando's roller coaster guide (Orlando's official tourism organisation, updated 1 Jun 2026) and will switch to Universal's pages when we can confirm them. The Barnstormer's requirement is also from Visit Orlando. All were checked {CHECKED}. Where no official figure was found ({", ".join(c["name"] for c in ALL if not c["hr"])}), we say so instead of guessing.</p>
+<h2>Height requirements</h2><p>From official park pages: sixflags.com ride pages for {", ".join(p["name"] for p in PARKS if p["official"].startswith("https://www.sixflags.com"))}; the Enchanted Parks ride pages for Worlds of Fun, Valleyfair, Michigan's Adventure and Mid America Adventure; disneyworld.disney.go.com attraction pages for Magic Kingdom, EPCOT, Disney's Hollywood Studios and Disney's Animal Kingdom; Disneyland Resort attraction pages on disneyparks.disney.go.com for Disneyland Park and Disney California Adventure Park; the Busch Gardens Tampa Bay, Busch Gardens Williamsburg and SeaWorld Orlando roller coaster pages and ride pages, and the SeaWorld San Diego and SeaWorld San Antonio rides pages; dollywood.com, silverdollarcity.com, kennywood.com, lakecompounce.com and holidayworld.com ride pages; and, for Universal Studios Hollywood, the park's official Guide for Rider Safety and Accessibility. Outside North America we use each park's own official pages or guides: Europa-Park, Phantasialand, Efteling, Liseberg, Fuji-Q Highland and Shanghai Disneyland attraction pages; the Alton Towers and Pleasure Beach Resort (Blackpool) height restriction pages; Thorpe Park's official Ride Restrictions Guide; PortAventura World's height requirement pages for PortAventura Park and Ferrari Land; and Tokyo Disney Resort's official FAQ on attractions with height requirements. These parks set their rules in centimetres, so we show the official centimetre figure first with an approximate inch conversion, and the height checker compares your child's height against the rule in its own unit, so there is no rounding error at the line. Where a park adds an age rule or a companion age, we note it on the coaster page. Hersheypark groups rides by height category (for example 42 to 48 in) and its ride pages do not print the numbers, so for Hersheypark we use its official 2026 roller coaster guide on hersheypa.com and list the lowest height category allowed to ride. Where a park sets a companion rule (a shorter child may ride with someone older), we show both heights; companion age rules vary by park, so check at the ride. Universal Orlando's own ride pages could not be read by our checker, so for Epic Universe, Islands of Adventure and Universal Studios Florida we use Visit Orlando's roller coaster guide (Orlando's official tourism organisation, updated 1 Jun 2026) and will switch to Universal's pages when we can confirm them. The Barnstormer's requirement is also from Visit Orlando. Each park page shows the day its own rules were read. The oldest of those checks is {old_c}. The newest is {new_c}. Where no official figure was found ({", ".join(c["name"] for c in ALL if not c["hr"])}), we say so instead of guessing.</p>
 <h2>Ride stats and positions</h2><p>Height, drop, speed, length, inversions, drop angle, g-force, opening date, manufacturer, model, type and map coordinates come from each coaster's <a href="https://rcdb.com/" rel="nofollow noopener">RCDB</a> entry. Our park lists include operating coasters only, as listed on RCDB on {CHECKED}. Dates of a ride's first opening follow RCDB; where a park dates a rebuilt version differently, the coaster page notes it.</p>
 <h2>Intensity, who it suits and best seat</h2><p>Intensity labels use RCDB's scale (kiddie, family, thrill, extreme) and, where the park publishes one, the park's own thrill rating. "Who it suits" is drawn from those labels, the height rules and the number of inversions. Seat advice is general guidance based on how each style of coaster moves (for example, back rows crest drops faster); it is not a park rule.</p>
 <h2>Maps</h2><p>Maps use <a href="https://leafletjs.com/">Leaflet</a> with tiles and map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Pins are approximate.</p>
-<h2>Updates</h2><p>Rules change, rides close and new coasters open. We re-check pages regularly and date every check. <a href="/contact/">Report an error</a>.</p>''', "Sources and methods")
+<h2>Updates</h2><p>Rules change, rides close and new coasters open. We re-check pages regularly and date every check. <a href="/contact/">Report an error</a>.</p>
+<h2>How old a height rule can be</h2><p>Height rules are safety information, so each rule set shows the day its official park source was read. When that day is more than {STALE_AFTER_DAYS} days before the site is built, the page shows an alert and keeps the last verified figures. A number changes only after it is read again on the official page. The height checker uses the same dates. As of this build the oldest check is {old_c} and the newest is {new_c}.</p>''', "Sources and methods")
     simple("/credits/", f"Credits | {BRAND}", "Credits and licences for software, map data and graphics used on Coaster Map.", "Credits", '''
 <ul><li>Maps: <a href="https://leafletjs.com/">Leaflet</a> 1.9.4 (BSD 2-Clause licence, © Volodymyr Agafonkin and CloudMade), served from this site.</li>
 <li>Map tiles and data: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the Open Database Licence.</li>
@@ -762,7 +885,10 @@ def extras():
     for p in PARKS:
         llms.append(f"- [{p['name']}]({url('/parks/' + p['slug'] + '/')}): {len(p['coasters'])} coasters")
         for c in p["coasters"]:
-            llms.append(f"  - [{c['name']}]({url(coaster_path(c))})" + (f": min height {hshort(c['hr'])}" if c["hr"] else ""))
+            if coaster_utility(c) is None:
+                llms.append(f"  - [{c['name']}]({url(coaster_path(c))}): database facts only, withheld from the search index")
+            else:
+                llms.append(f"  - [{c['name']}]({url(coaster_path(c))})" + (f": min height {hshort(c['hr'])}" if c["hr"] else ""))
     open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(llms) + "\n")
     open(os.path.join(ROOT, "favicon.svg"), "w").write(LOGO.replace('width="34" height="34" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true" focusable="false"', ""))
 
@@ -779,4 +905,10 @@ if __name__ == "__main__":
         for c in p["coasters"]: coaster_page(c)
         park_page(p)
     parks_index(); all_coasters(); map_page(); height_checker(); quiz(); home(); about_legal(); not_found(); extras()
-    print(len(PAGES), "pages;", ncsv, "height CSV rows")
+    stubs = write_stub_archive()
+    if any(c.get("hr") or coaster_utility(c) for c in stubs):
+        raise SystemExit("stub classifier mismatch")
+    stale = [p for p in PARKS if any(c["hr"] for c in p["coasters"]) and rule_stale(p["checked"])]
+    print(len(PAGES), "pages;", ncsv, "height CSV rows;", len(stubs), "stub coasters noindexed;", len(stale), "stale rule sets as of", BUILD_DATE.isoformat())
+    if stale:
+        print("STALE:", ", ".join(p["slug"] for p in stale))
