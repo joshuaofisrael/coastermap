@@ -47,3 +47,6 @@ footer.site{background:var(--navy);color:#f1f1f6;padding:1.5rem 0;margin-top:2re
 .check-another h2,.cite-box h2{margin:.1rem 0 .4rem;font-size:1.15rem}
 .ca-links{display:flex;flex-wrap:wrap;gap:.35rem .55rem;margin:.4rem 0 0;font-weight:600}
 @media (max-width:560px){.rel-thumb,.rel-thumb svg{width:72px;height:48px}.next-reads-list{grid-template-columns:1fr}}
+.rule-cite{font-size:.95rem;margin:.35rem 0 .8rem}
+.stale-alert{background:#fde7e9;color:#7a0012;border:1px solid var(--red);border-radius:8px;padding:.75rem 1rem;margin:1rem 0}
+.fresh-stale{color:#7a0012;font-weight:700}

@@ -124,12 +124,17 @@ def park_page(p):
     # table of heights
     def hrow(c):
         h = c["hr"]
+        if h:
+            src = src_link(h["src"])
+            chk = E(c["checked"]) + (' <span class="fresh-stale">Needs a fresh check</span>' if rule_stale(c["checked"]) else "")
+        else:
+            src, chk = "No official figure on file", E(c["checked"])
         return (f'<tr><th scope="row"><a href="{coaster_path(c)}">{E(c["name"])}</a></th><td>{E(hs(h)) if h else "Not verified"}</td><td>{E(rngs(h)) if h and h.get("acc_min") else "None"}</td>'
-                f'<td>{E(hs(h, "max")) if h and h.get("max") else "None"}</td><td>{E(ilabel(c))}</td>' + (f'<td>{h["thrill"]} of 5</td>' if h and h.get("thrill") else ("<td>n/a</td>" if thr else "")) + f'<td>{c["inversions"] if c["inversions"] is not None else "n/a"}</td></tr>')
+                f'<td>{E(hs(h, "max")) if h and h.get("max") else "None"}</td><td>{E(ilabel(c))}</td>' + (f'<td>{h["thrill"]} of 5</td>' if h and h.get("thrill") else ("<td>n/a</td>" if thr else "")) + f'<td>{c["inversions"] if c["inversions"] is not None else "n/a"}</td><td>{src}</td><td>{chk}</td></tr>')
     thr = any(c["hr"] and c["hr"].get("thrill") for c in cs)
     hsort = sorted(cs, key=lambda c: (0, hin(c["hr"])) if c["hr"] else (1, 0))
     notes = [c for c in ver if c["hr"].get("note")]
-    htable = ('<div class="tablewrap"><table class="list"><thead><tr><th scope="col">Coaster</th><th scope="col">Ride alone</th><th scope="col">With a companion</th><th scope="col">Maximum</th><th scope="col">Intensity</th>' + ('<th scope="col">Park thrill level</th>' if thr else "") + '<th scope="col">Inversions</th></tr></thead><tbody>'
+    htable = ('<div class="tablewrap"><table class="list"><thead><tr><th scope="col">Coaster</th><th scope="col">Ride alone</th><th scope="col">With a companion</th><th scope="col">Maximum</th><th scope="col">Intensity</th>' + ('<th scope="col">Park thrill level</th>' if thr else "") + '<th scope="col">Inversions</th><th scope="col">Official source</th><th scope="col">Checked on</th></tr></thead><tbody>'
               + "".join(hrow(c) for c in hsort) + "</tbody></table></div>")
     if thr: htable += f'<p class="note">Park thrill level is the park\'s own 1 to 5 rating from its official ride pages (5 is the most intense). Intensity is our label from RCDB\'s class.</p>'
     if notes: htable += "<h3>Other rider rules stated by the park</h3><ul>" + "".join(f'<li><a href="{coaster_path(c)}">{E(c["name"])}</a>: {E(c["hr"]["note"])}</li>' for c in notes) + "</ul>"
@@ -215,7 +220,7 @@ def park_page(p):
     body = f'''<h1>{PN} height requirements and roller coasters ranked</h1><p class="sub">{("Formerly " + E(fm) + " · ") if fm else ""}{E(p["loc"])} · {pl(n, "coaster")}</p>{byline(p["checked"])}
 <p class="answer">{lead}</p>
 {ana_html}
-<section aria-labelledby="hr-h"><h2 id="hr-h">{PN} height requirements for every coaster</h2>{htable}</section>
+<section aria-labelledby="hr-h"><h2 id="hr-h">{PN} height requirements for every coaster</h2>{stale_alert(p["checked"], PN + " height rules") if ver else ""}{htable}</section>
 {f'<section aria-labelledby="hb-h"><h2 id="hb-h">What can my child ride at {PN}? By height</h2>{bands}<p>For a personal list, try the <a href="/height-checker/">ride height checker</a>.</p></section>' if bands else ""}
 {check_another_box()}
 {related_html(p=p, part="mid")}
