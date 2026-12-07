@@ -28,7 +28,7 @@ def guide(path, title, desc, h1, body_html, faqs, group, blurb, cs_for_list=None
         rel_items.append((u, t, lab) if lab else (u, t))
     body = (f'<article class="guide"><h1>{E(h1)}</h1>{byline(verified)}{body_html}{faq_html(faqs)}'
             + (related_reads(rel_items, heading="Related guides", hid="rel-h") if rel_items else "")
-            + f'<section class="sources"><h2>How this guide is built</h2><p>Everything on this page is generated from the facts on Coaster Map: height requirements from each park\'s official page and ride statistics from the <a href="https://rcdb.com/" rel="nofollow noopener" target="_blank">Roller Coaster DataBase</a>, last verified {verified or CHECKED}. It covers the {len(PARKS)} parks we document, not every coaster in the world. Each coaster page links its sources. See <a href="/methodology/">sources and methods</a>.</p></section></article>')
+            + f'<section class="sources"><h2>How this guide is built</h2><p>Everything on this page is generated from the facts on Coaster Map: height requirements from each park\'s official page and ride statistics from the <a href="https://rcdb.com/" rel="nofollow noopener" target="_blank">Roller Coaster DataBase</a>, last verified {verified or CHECKED}. It covers the {len(PARKS)} parks we document, not every coaster in the world. Each coaster page links its sources. See <a href="/methodology/">sources and methods</a> and our <a href="/editorial-policy/">editorial policy</a>.</p></section></article>')
     ld = [article_ld(path, title, desc, published=pub, modified=mod), faq_ld(faqs)] + ([itemlist_ld(h1, cs_for_list)] if cs_for_list else [])
     write(path, page(path, title, desc, body, ld, [("/", "Home"), ("/guides/", "Guides"), (path, h1)], modified=mod))
     GUIDES.append((path, h1, blurb, group))
@@ -286,6 +286,7 @@ def region_guides():
         plist = "".join(f'<li><a href="/parks/{p["slug"]}/">{E(p["name"])}</a> ({E(p["loc"])}): {len(p["coasters"])} coaster{"s" if len(p["coasters"]) != 1 else ""}</li>' for p in sorted(ps, key=lambda p: -len(p["coasters"])))
         body = f'''<p class="answer">Coaster Map covers <strong>{len(cs)} roller coasters at {len(ps)} parks in {E(name)}</strong>. The tallest is {clink(tall)} at {ftm(tall["height"])} and the fastest is {clink(fast)} at {mphk(fast["speed"])}.''' + (f' The lowest height requirement is {hs(low["hr"])}, on {clink(low)}.' if low else "") + f'''</p>
 <p>{E(most["name"])} has the most coasters of the {E(name)} parks we cover, with {len(most["coasters"])}.''' + (f' The coaster with the most inversions is {clink(inv)}, with {inv["inversions"]}.' if inv else "") + (f' {len(wood)} of the coasters are wooden.' if wood else " None of them are wooden.") + f''' Use the park guides for maps, the full height lists and where to sit on each ride.</p>
+{region_reading(name, ps, cs)}
 <section aria-labelledby="pl-h"><h2 id="pl-h">Theme parks in {E(name)} on Coaster Map</h2><ul>{plist}</ul></section>
 <section aria-labelledby="all-h"><h2 id="all-h">Every coaster we cover in {E(name)}</h2>{coaster_table(sorted(cs, key=lambda c: -(c["height"] or 0)), show_park=True)}</section>'''
         faqs = [(f"How many roller coasters are in {name}?", f"Coaster Map covers {len(cs)} operating roller coasters at {len(ps)} major parks in {name}, from RCDB's operating lists last verified {CHECKED}. Smaller parks and fairs add more."),
@@ -297,7 +298,7 @@ def region_guides():
         if len(title) > 70: title = f"Roller Coasters in {Name} | {BRAND}"
         rel = [(f"/guides/{s}/", f"Roller coasters in {n}") for s, n, pp in groups if s != slug and len(pp) >= 2][:6]
         REGION_PARKS[path] = {p["slug"] for p in ps}
-        guide(path, title, f"All {len(cs)} roller coasters at {len(ps)} major theme parks in {name}, with the tallest, fastest and lowest height requirements.", f"Roller coasters in {name}", body, faqs, "By place", f"{len(cs)} coasters at {len(ps)} parks.", None, rel)
+        guide(path, title, f"All {len(cs)} roller coasters at {len(ps)} major theme parks in {name}, with the tallest, fastest and lowest height requirements.", f"Roller coasters in {name}", body, faqs, "By place", f"{len(cs)} coasters at {len(ps)} parks.", None, rel, modified="2026-12-07")
 
 # ---------- coaster types / glossary ----------
 def launched(c): return bool(c["model"] and re.search(r"Launch|Accelerator|Impulse|Sky Rocket|Catapult", c["model"]))
@@ -389,14 +390,14 @@ def types_hub():
     ], modified="2026-11-20")
 
 def guides_hub():
-    order = ["Questions", "By height", "For families", "Records", "By place", "Coaster types hub", "Coaster types", "Manufacturers"]
-    names = {"Questions": "Rider questions answered", "Manufacturers": "Roller coaster manufacturers", "By height": "Height requirement guides", "For families": "For families and first-timers", "Records": "Records and rankings", "By place": "Roller coasters by state and country", "Coaster types hub": "Roller coaster types", "Coaster types": "Type explainers"}
+    order = ["Planning", "Questions", "By height", "For families", "Records", "By place", "Coaster types hub", "Coaster types", "Manufacturers"]
+    names = {"Planning": "Planning guides", "Questions": "Rider questions answered", "Manufacturers": "Roller coaster manufacturers", "By height": "Height requirement guides", "For families": "For families and first-timers", "Records": "Records and rankings", "By place": "Roller coasters by state and country", "Coaster types hub": "Roller coaster types", "Coaster types": "Type explainers"}
     sec = ""
     for g in order:
         items = [x for x in GUIDES if x[3] == g]
         if items: sec += f'<section><h2>{names[g]}</h2><ul>' + "".join(f'<li><a href="{u}">{E(t)}</a>: {E(b)}</li>' for u, t, b, _ in items) + "</ul></section>"
-    body = f'<h1>Roller coaster guides</h1>{byline()}<p class="answer">Answers to the questions people ask before a park day: what a child of a given height can ride, which coasters are the tallest, fastest and most intense, where to start if you are nervous, and what each type of coaster is like. Every guide is built from the official height rules and RCDB statistics on Coaster Map, so each fact links back to its source.</p>{sec}'
-    write("/guides/", page("/guides/", f"Roller Coaster Guides: Heights, Records & Types | {BRAND}", "Evergreen roller coaster guides: height requirements by child height, tallest and fastest coasters, first-timer picks, coasters by state, coaster types, how coasters work and who builds them.", body, None, [("/", "Home"), ("/guides/", "Guides")], modified="2026-11-21"))
+    body = f'<h1>Roller coaster guides</h1>{byline()}<p class="answer">Answers to the questions people ask before a park day: what a child of a given height can ride, which coasters are the tallest, fastest and most intense, where to start if you are nervous, and what each type of coaster is like. Every guide is built from the official height rules and RCDB statistics on Coaster Map, so each fact links back to its source.</p><p>How these pages are written, and how to ask for a correction, is set out in the <a href="/editorial-policy/">editorial policy</a>.</p>{sec}'
+    write("/guides/", page("/guides/", f"Roller Coaster Guides: Heights, Records & Types | {BRAND}", "Evergreen roller coaster guides: height requirements by child height, tallest and fastest coasters, first-timer picks, coasters by state, coaster types, how coasters work and who builds them.", body, None, [("/", "Home"), ("/guides/", "Guides")], modified="2026-12-07"))
 
 def type_links(c):
     out = []
@@ -502,4 +503,4 @@ def companion_guide():
           [("/guides/roller-coasters-for-42-inch-kids/", "Coasters for 42-inch kids", "42\""), ("/guides/roller-coasters-for-46-inch-kids/", "Coasters for 46-inch kids", "46\""), ("/guides/roller-coaster-height-requirements-explained/", "Height requirements explained", "How"), ("/height-checker/", "Ride height checker", "Check")], modified="2026-11-21", published=TODAY)
 
 def build_guides():
-    height_guides(); companion_guide(); ranking_guides(); intense_guide(); first_timer_guide(); region_guides(); most_coasters_guide(); type_guides(); types_hub(); build_explainers(); guides_hub()
+    height_guides(); companion_guide(); ranking_guides(); intense_guide(); first_timer_guide(); region_guides(); most_coasters_guide(); type_guides(); types_hub(); build_explainers(); build_longform(); guides_hub()

@@ -109,6 +109,14 @@ Not affiliated with any park. Ride rules change; confirm with the park.
 - [Gerstlauer roller coasters](https://coastermap.com/guides/gerstlauer-roller-coasters/): 86 coasters at 61 parks.
 - [Roller coaster manufacturers](https://coastermap.com/guides/roller-coaster-manufacturers/): Who builds coasters, with every ride we cover.
 - [Roller coaster glossary](https://coastermap.com/guides/roller-coaster-glossary/): 53 coaster terms in plain English.
+- [How to plan a park day around height rules](https://coastermap.com/guides/how-to-plan-a-park-day-around-height/): Turn a height chart into a ride order for the day.
+- [How to read roller coaster statistics](https://coastermap.com/guides/how-to-read-roller-coaster-statistics/): What each number on a coaster page does and does not say.
+- [Wooden and steel roller coasters, compared](https://coastermap.com/guides/wooden-and-steel-roller-coasters/): How to choose between wood and steel using the record, not a slogan.
+- [Riding roller coasters with children](https://coastermap.com/guides/riding-roller-coasters-with-children/): Shared rides, splits, companion ranges and maximums.
+- [What kiddie, family, thrill and extreme mean](https://coastermap.com/guides/roller-coaster-intensity-classes/): RCDB's four classes, with the numbers behind each one.
+- [How to compare two parks by their coasters](https://coastermap.com/guides/how-to-compare-theme-parks/): Seven facts, the same ones for both parks, and nothing about vibes.
+- [Inversions, launches and drops, as separate facts](https://coastermap.com/guides/inversions-launches-and-drops/): Three columns people blur together, pulled apart with the record.
+- [When a child is close to the height line](https://coastermap.com/guides/when-a-child-is-close-to-the-height-line/): Close does not count, unless the park printed a companion range.
 
 ## Parks
 - [Cedar Point](https://coastermap.com/parks/cedar-point/): 18 coasters

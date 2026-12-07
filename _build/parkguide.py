@@ -215,6 +215,7 @@ def park_page(p):
     body = f'''<h1>{PN} height requirements and roller coasters ranked</h1><p class="sub">{("Formerly " + E(fm) + " · ") if fm else ""}{E(p["loc"])} · {pl(n, "coaster")}</p>{byline(p["checked"])}
 <p class="answer">{lead}</p>
 {ana_html}
+{portrait_html(p)}
 <section aria-labelledby="hr-h"><h2 id="hr-h">{PN} height requirements for every coaster</h2>{htable}</section>
 {f'<section aria-labelledby="hb-h"><h2 id="hb-h">What can my child ride at {PN}? By height</h2>{bands}<p>For a personal list, try the <a href="/height-checker/">ride height checker</a>.</p></section>' if bands else ""}
 {check_another_box()}
@@ -248,7 +249,7 @@ def park_page(p):
             if len(desc + ": " + ", ".join(out + [b]) + ".") <= 158: out.append(b)
         desc += (": " + ", ".join(out) + ".") if out else "."
     else: desc += ", with stats and who it suits."
-    write(path, page(path, title, desc, body, ld, [("/", "Home"), ("/parks/", "Parks"), (path, p["name"])], modified=iso_day(p["checked"])))
+    write(path, page(path, title, desc, body, ld, [("/", "Home"), ("/parks/", "Parks"), (path, p["name"])], modified=max(iso_day(p["checked"]), "2026-12-07")))
 
 # ---------- coaster comparisons ----------
 def sim_dist(a, b):
