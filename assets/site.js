@@ -54,4 +54,8 @@ function round(){var a,b;do{a=pool[Math.floor(Math.random()*pool.length)];b=pool
 [a,b].forEach(function(c){var bt=document.createElement('button');bt.className='btn alt';bt.type='button';bt.textContent=c.n+' ('+c.p+')';bt.addEventListener('click',function(){var other=c===a?b:a,right=c.h>other.h;s=right?s+1:0;if(s>best){best=s;try{localStorage.setItem('cmTallerBest',best)}catch(e){}}
 $('#tg-s').textContent=s;$('#tg-b').textContent=best;$('#tg-msg').innerHTML=(right?'Correct! ':'Not quite. ')+esc(c.n)+' is '+c.h+' ft; '+esc(other.n)+' is '+other.h+' ft. <button type="button" class="btn" id="tg-next">Next pair</button>';$('#tg-next').addEventListener('click',function(){$('#tg-msg').textContent='';round()});$$('#tg-btns button').forEach(function(x){x.disabled=true})});w.appendChild(bt)})}
 round()}
+var cn=$('#cookie-notice');
+if(cn){var seen=false;try{seen=localStorage.getItem('cmCookieNotice')==='1'}catch(e){}
+if(seen)cn.hidden=true;else document.body.classList.add('has-cookie');
+var cok=$('#cookie-ok');if(cok)cok.addEventListener('click',function(){try{localStorage.setItem('cmCookieNotice','1')}catch(e){}cn.hidden=true;document.body.classList.remove('has-cookie')})}
 })();

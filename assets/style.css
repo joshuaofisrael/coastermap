@@ -47,3 +47,8 @@ footer.site{background:var(--navy);color:#f1f1f6;padding:1.5rem 0;margin-top:2re
 .check-another h2,.cite-box h2{margin:.1rem 0 .4rem;font-size:1.15rem}
 .ca-links{display:flex;flex-wrap:wrap;gap:.35rem .55rem;margin:.4rem 0 0;font-weight:600}
 @media (max-width:560px){.rel-thumb,.rel-thumb svg{width:72px;height:48px}.next-reads-list{grid-template-columns:1fr}}
+.cookie-notice{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;justify-content:space-between;background:#14213d;color:#fff;padding:.75rem 1rem;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+.cookie-notice p{margin:0;flex:1 1 16rem;font-size:.95rem}
+.cookie-notice a{color:#ffd27a}
+.cookie-notice[hidden]{display:none}
+body.has-cookie{padding-bottom:6.5rem}
