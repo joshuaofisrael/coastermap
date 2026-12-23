@@ -1,6 +1,6 @@
 # Coaster Map (coastermap.com)
 
-Roller coasters at the big theme parks, mapped and explained: height requirements (official park pages), stats (RCDB), intensity, who it suits, seat guidance, park maps (Leaflet + OSM), a ride height checker and a coaster quiz.
+Roller coasters at the big theme parks, mapped and explained: height requirements (official park pages), stats (RCDB), intensity, who it suits, seat guidance, park maps (Leaflet + OSM), a ride height checker, a family park planner and a coaster quiz.
 
 - Repo: https://github.com/joshuaofisrael/coastermap  · Hosting: GitHub Pages, branch `main`, folder `/`, custom domain coastermap.com (CNAME file).
 - Build: `python3 _build/build.py` then `python3 _build/check.py` (JSON-LD, beacon, legal line, broken links, duplicate titles). Commit the built HTML.
