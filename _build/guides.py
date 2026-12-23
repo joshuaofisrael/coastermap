@@ -140,6 +140,8 @@ def height_guides():
         if compl: body += f'<section aria-labelledby="comp-h"><h2 id="comp-h">Coasters a {H}-inch rider can ride with a companion</h2><p>These rides let shorter children ride if an older companion rides with them. The companion\'s minimum age differs by park and is given on each coaster page.</p><ul>{compl}</ul></section>'
         if soonl: body += f'<section aria-labelledby="soon-h"><h2 id="soon-h">Just out of reach: up to 2 inches more</h2><p>Coasters whose ride-alone minimum is just above {H} inches (up to {H + 2} in, about {round((H + 2) * 2.54)} cm):</p><ul>{soonl}</ul></section>'
         body += f'<p>For a personal list by exact height, park and unit, use the <a href="/height-checker/">ride height checker</a>, or download the <a href="{HEIGHTS_CSV}">official heights CSV</a>.</p>'
+        if H == 42:
+            body += '<p>If your group has more than one height, or you are choosing between parks such as Universal and Disney for a 42-inch child, use the <a href="/tools/family-park-planner/">family park planner</a>.</p>'
         faqs = [(f"How many roller coasters can a {H}-inch child ride?", f"On Coaster Map, a {H}-inch ({cmH} cm) rider meets the ride-alone minimum on {len(alone)} coasters and can ride {len(comp)} more with a companion, based on official park rules last verified {CHECKED}."),
                 ("Do kids get measured with shoes on?", "Yes, parks measure guests as they arrive at the ride, normally in the shoes they are wearing. Thick soles or hairstyles that add height may be checked, and staff have the final say."),
                 ("Can a child ride if they are just under the height?", "No. The posted minimum is a safety limit tied to how the restraint fits, so ride staff do not make exceptions. Some family coasters offer a lower limit when riding with a companion; those are listed separately above.")]
@@ -162,7 +164,7 @@ def height_guides():
                     ("/guides/best-first-roller-coasters/", "Best first roller coasters", "1st")]
         pub = "2026-11-21" if H == 46 else (BATCH if H == 44 else TODAY)
         # Nearby comparison tables change where 46 in falls inside the window. A new series link alone does not move lastmod.
-        mod = "2026-11-21" if H in (40, 42, 44, 46, 48) else BATCH
+        mod = "2026-12-23" if H == 42 else ("2026-11-21" if H in (40, 44, 46, 48) else BATCH)
         guide(path, title, desc, f"Roller coasters a {H}-inch ({cmH} cm) child can ride", body, faqs, "By height", f"What a {H}-inch ({cmH} cm) rider can ride, park by park.", alone[:100] if len(alone) <= 100 else None, rel, modified=mod, published=pub)
 
 # ---------- record rankings ----------
@@ -394,9 +396,10 @@ def guides_hub():
     sec = ""
     for g in order:
         items = [x for x in GUIDES if x[3] == g]
-        if items: sec += f'<section><h2>{names[g]}</h2><ul>' + "".join(f'<li><a href="{u}">{E(t)}</a>: {E(b)}</li>' for u, t, b, _ in items) + "</ul></section>"
+        extra = '<li><a href="/tools/family-park-planner/">Family park planner</a>: Compare 2 to 4 parks for riders of different heights, with companion rules and split-group lists.</li>' if g == "For families" else ""
+        if items or extra: sec += f'<section><h2>{names[g]}</h2><ul>' + "".join(f'<li><a href="{u}">{E(t)}</a>: {E(b)}</li>' for u, t, b, _ in items) + extra + "</ul></section>"
     body = f'<h1>Roller coaster guides</h1>{byline()}<p class="answer">Answers to the questions people ask before a park day: what a child of a given height can ride, which coasters are the tallest, fastest and most intense, where to start if you are nervous, and what each type of coaster is like. Every guide is built from the official height rules and RCDB statistics on Coaster Map, so each fact links back to its source.</p>{sec}'
-    write("/guides/", page("/guides/", f"Roller Coaster Guides: Heights, Records & Types | {BRAND}", "Evergreen roller coaster guides: height requirements by child height, tallest and fastest coasters, first-timer picks, coasters by state, coaster types, how coasters work and who builds them.", body, None, [("/", "Home"), ("/guides/", "Guides")], modified="2026-11-21"))
+    write("/guides/", page("/guides/", f"Roller Coaster Guides: Heights, Records & Types | {BRAND}", "Evergreen roller coaster guides: height requirements by child height, tallest and fastest coasters, first-timer picks, coasters by state, coaster types, how coasters work and who builds them.", body, None, [("/", "Home"), ("/guides/", "Guides")], modified="2026-12-23"))
 
 def type_links(c):
     out = []
@@ -492,14 +495,14 @@ def companion_guide():
             + check_another_box() + mid
             + f'<section aria-labelledby="low-h"><h2 id="low-h">Lowest companion minimums</h2><div class="tablewrap"><table class="list"><thead><tr><th scope="col">Rank</th><th scope="col">Coaster</th><th scope="col">Park</th><th scope="col">With a companion from</th><th scope="col">Alone from</th></tr></thead><tbody>{rows}</tbody></table></div><p class="note">Ranked by the companion minimum converted to inches; a park\'s rule is always applied in its own unit.</p></section>'
             + f'<section aria-labelledby="park-h"><h2 id="park-h">Every coaster with a companion option, by park</h2>{sec}</section>'
-            '<p>To see what a particular child can ride, alone or with you, enter their height in the <a href="/height-checker/">ride height checker</a>.</p>')
+            '<p>To see what a particular child can ride, alone or with you, enter their height in the <a href="/height-checker/">ride height checker</a>. To compare parks for several riders at once, use the <a href="/tools/family-park-planner/">family park planner</a>.</p>')
     faqs = [("Can a child ride a roller coaster with an adult if they are under the height requirement?", f"Only where the park publishes a companion rule. On Coaster Map {len(cs)} coasters have one; on the rest, the posted minimum applies to every rider and a companion makes no difference."),
             ("What is the lowest height to ride a roller coaster with an adult?", f"Among the coasters we cover, {l0['name']} at {pk(l0)['name']} has the lowest companion minimum, {accs(l0['hr'])}, according to the park's official rule."),
             ("Who can be the companion?", "Each park sets its own rule. Many require an adult; others accept a rider of a minimum age, such as 14 or 16, or a fare-paying companion. Coaster pages quote the park's wording where it publishes one.")]
     guide("/guides/roller-coasters-kids-can-ride-with-an-adult/", f"Roller Coasters Kids Can Ride With an Adult | {BRAND}",
           f"All {len(cs)} roller coasters where a shorter child can ride with a companion, with the companion and ride-alone heights from official park rules.",
           "Roller coasters shorter kids can ride with an adult", body, faqs, "By height", "Companion height rules at every park.", None,
-          [("/guides/roller-coasters-for-42-inch-kids/", "Coasters for 42-inch kids", "42\""), ("/guides/roller-coasters-for-46-inch-kids/", "Coasters for 46-inch kids", "46\""), ("/guides/roller-coaster-height-requirements-explained/", "Height requirements explained", "How"), ("/height-checker/", "Ride height checker", "Check")], modified="2026-11-21", published=TODAY)
+          [("/guides/roller-coasters-for-42-inch-kids/", "Coasters for 42-inch kids", "42\""), ("/guides/roller-coasters-for-46-inch-kids/", "Coasters for 46-inch kids", "46\""), ("/guides/roller-coaster-height-requirements-explained/", "Height requirements explained", "How"), ("/height-checker/", "Ride height checker", "Check")], modified="2026-12-23", published=TODAY)
 
 def build_guides():
     height_guides(); companion_guide(); ranking_guides(); intense_guide(); first_timer_guide(); region_guides(); most_coasters_guide(); type_guides(); types_hub(); build_explainers(); guides_hub()

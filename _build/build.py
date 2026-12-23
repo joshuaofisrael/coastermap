@@ -543,8 +543,8 @@ def park_page(p):
 
 def parks_index():
     cards = "".join(f'<li class="card"><h2><a href="/parks/{p["slug"]}/">{E(p["name"])}</a></h2><p>{("Formerly " + E(p["former"]) + ", ") if p.get("former") else ""}{E(p["loc"])}</p><p><strong>{len(p["coasters"])} coaster{"s" if len(p["coasters"]) != 1 else ""}</strong>' + (f'; tallest {E(max((c for c in p["coasters"] if c["height"]), key=lambda c: c["height"])["name"])}' if any(c["height"] for c in p["coasters"]) else "") + '.</p></li>' for p in PARKS)
-    body = f'<h1>Theme park coaster guides</h1><p class="answer">Coaster Map covers {len(PARKS)} major theme parks so far, with {len(ALL)} roller coasters. Each guide lists every operating coaster with its height requirement, stats and map position. Each park guide also ranks its coasters by intensity and suggests first-timer picks.</p><ul class="cards">{cards}</ul>'
-    write("/parks/", page("/parks/", f"Theme Park Roller Coaster Guides by Park | {BRAND}", f"Roller coaster guides for {len(PARKS)} theme parks, including Walt Disney World, Disneyland Resort, Universal Orlando, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark and Dollywood.", body, None, [("/", "Home"), ("/parks/", "Parks")]))
+    body = f'<h1>Theme park coaster guides</h1><p class="answer">Coaster Map covers {len(PARKS)} major theme parks so far, with {len(ALL)} roller coasters. Each guide lists every operating coaster with its height requirement, stats and map position. Each park guide also ranks its coasters by intensity and suggests first-timer picks.</p><p>Comparing two to four parks for riders of different heights? Use the <a href="/tools/family-park-planner/">family park planner</a>.</p><ul class="cards">{cards}</ul>'
+    write("/parks/", page("/parks/", f"Theme Park Roller Coaster Guides by Park | {BRAND}", f"Roller coaster guides for {len(PARKS)} theme parks, including Walt Disney World, Disneyland Resort, Universal Orlando, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark and Dollywood.", body, None, [("/", "Home"), ("/parks/", "Parks")], modified="2026-12-23"))
 
 def all_coasters():
     body = f'<h1>All roller coasters on Coaster Map</h1><p class="answer">{len(ALL)} roller coasters across {len(PARKS)} parks, sorted tallest first. Height requirements come from official park pages; stats come from RCDB.</p>{coaster_table(sorted(ALL, key=lambda c: -(c["height"] or 0)), True)}'
@@ -572,7 +572,7 @@ def height_checker():
         ("/guides/roller-coasters-for-42-inch-kids/", "Coasters a 42-inch child can ride", "42\""),
         ("/guides/best-first-roller-coasters/", "Best first roller coasters", "1st"),
         ("/guides/can-you-be-too-tall-for-a-roller-coaster/", "Can you be too tall?", "Max"),
-        ("/quiz/", "Which coaster should you ride?", "Quiz"),
+        ("/tools/family-park-planner/", "Family park planner", "Group"),
     ], heading="Keep exploring", hid="hc-end-h")
     body = f'''<h1>Ride height checker: which coasters can my child ride?</h1>
 <p class="answer">Enter your child's height and pick a park. We'll list every coaster they are tall enough for, the ones they can ride with a companion, and the ones to save for next year. Height rules come from official park pages, checked {CHECKED}. The same official figures are also available as a <a href="{HEIGHTS_CSV}">downloadable CSV</a> for citation.</p>
@@ -592,7 +592,7 @@ def height_checker():
             ("What does ride with a companion mean?", "Some family coasters let a shorter child ride if an adult or older rider sits with them. The checker lists these separately, with the companion height range the park gives. Who counts as a companion (age or height) is set by each park."),
             ("Can I download the height data?", f"Yes. The official height requirements CSV at {url(HEIGHTS_CSV)} lists every coaster we cover with a verified rule: park, ride, ride-alone height, companion range, official source URL and last verified date.")]
     body += faq_html(faqs) + end
-    write("/height-checker/", page("/height-checker/", f"Ride Height Checker: Coasters Your Child Can Ride | {BRAND}", "Enter your child's height in inches or cm and see which roller coasters they can ride at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more.", body, [faq_ld(faqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Coaster Map ride height checker", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url("/height-checker/")}], [("/", "Home"), ("/height-checker/", "Height checker")], modified="2026-11-21"))
+    write("/height-checker/", page("/height-checker/", f"Ride Height Checker: Coasters Your Child Can Ride | {BRAND}", "Enter your child's height in inches or cm and see which roller coasters they can ride at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more.", body, [faq_ld(faqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Coaster Map ride height checker", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url("/height-checker/")}], [("/", "Home"), ("/height-checker/", "Height checker")], modified="2026-12-23"))
 
 def quiz():
     opts = "".join(f'<option value="{p["slug"]}">{E(p["name"])}</option>' for p in PARKS)
@@ -621,6 +621,48 @@ def quiz():
     body += faq_html(qf)
     write("/quiz/", page("/quiz/", f"Which Roller Coaster Should You Ride? Quiz | {BRAND}", "A quick quiz that matches you with theme park roller coasters by height, thrill level and inversions, plus a coaster height trivia game.", body, [faq_ld(qf)], [("/", "Home"), ("/quiz/", "Coaster quiz")]))
 
+def family_park_planner():
+    opts = "".join(f'<option value="{p["slug"]}">{E(p["name"])}</option>' for p in PARKS)
+    park_rows = "".join(
+        '<div class="fpp-park-row row"' + (' hidden' if i > 2 else '') + f'><label for="fpp-p{i}">Park {i}</label><select class="fpp-p" id="fpp-p{i}"><option value="">Choose a park</option>{opts}</select></div>'
+        for i in range(1, 5)
+    )
+    faqs = [
+        ("Does this planner collect children's names or ages?", "No. Enter heights and thrill levels only. Riders are labelled Rider 1, Rider 2 and so on. A share link stores those heights, thrill choices and park slugs in the page address, not names or other personal details."),
+        ("Is a listed coaster a guarantee my child can ride?", f"No. The planner uses official height and companion rules last verified {CHECKED}. Those figures are dated. Parks measure at the ride, rules change, and staff have the final say. The lists are not a safety guarantee."),
+        ("How is this different from the height checker?", "The height checker answers what one rider can do. This planner compares two to four parks for a group, including rides everyone may be eligible for, companion rules, each rider's not-yet list and a split-group checklist."),
+        ("What does a companion ride mean here?", "Some family coasters let a shorter child ride if another rider who meets the ride-alone height sits with them. Parks also set who counts as a companion, often an adult or a rider of a minimum age. The coaster page quotes the park wording where it is published."),
+        ("Can I print the plan or share it?", "Yes. Print the results, or copy the share link. The link encodes only anonymized heights, thrill levels and parks."),
+    ]
+    body = f'''<h1>Family park planner: best theme park for kids of different heights</h1>
+<p class="byline">By the {BRAND} editorial team · Last verified {CHECKED} · <a href="/methodology/">How we verify</a></p>
+<p class="answer">Enter two or more rider heights and thrill levels, then compare two to four parks. The planner lists coasters everyone may be eligible for, adult companion rules, each rider's not-yet rides and a split-group checklist. Use it for questions such as Universal vs Disney for a 42-inch child. For one child, use the <a href="/height-checker/">ride height checker</a>.</p>
+<p class="fpp-warn"><strong>Official park rules on this page are dated and are not safety guarantees.</strong> Figures were last verified {CHECKED} from official park pages. Parks measure at the ride entrance, rules change, and staff can refuse a rider. Always confirm with the park.</p>
+<form id="fpp" class="tool no-print" onsubmit="return false">
+<div class="row"><label for="fpp-u">Height unit</label><select id="fpp-u"><option value="in">inches</option><option value="cm">cm</option></select></div>
+<p class="note">Use heights only. Do not enter names, ages, birthdays or other personal details.</p>
+<div id="fpp-riders" class="fpp-riders"></div>
+<p class="btnrow"><button class="btn alt" type="button" id="fpp-add-r">Add a rider</button></p>
+<div class="fpp-parks">{park_rows}</div>
+<p class="btnrow"><button class="btn alt" type="button" id="fpp-add-p">Add a park</button> <button class="btn" type="submit">Compare parks</button> <button class="btn alt" type="button" id="fpp-example">Try Universal vs Disney, 42-inch rider</button></p>
+</form>
+<div class="fpp-actions no-print"><button class="btn" type="button" id="fpp-print">Print this plan</button> <button class="btn alt" type="button" id="fpp-copy">Copy share link</button></div>
+<p class="no-print"><label for="fpp-share">Share link (heights, thrill levels and parks only)</label><input id="fpp-share" class="fpp-share" type="text" readonly value=""></p>
+<div id="fpp-out" aria-live="polite"></div>
+<h2>How the comparison works</h2>
+<p>Each coaster is checked against every rider using the same official ride-alone, companion and maximum heights as the rest of Coaster Map. A ride counts for the whole group when every rider meets the rule, including a companion ride if someone in the group meets the ride-alone height. Thrill levels use RCDB intensity classes: gentle keeps kiddie and family coasters, moderate adds thrill coasters, and any thrill includes extreme coasters. Wait times are not used.</p>
+<p>Park pages list every coaster we cover. Ride names in the results open the coaster profile, with the official source for that height rule. The <a href="{HEIGHTS_CSV}">official heights CSV</a> has the same figures for citation.</p>
+{related_reads([
+    ("/height-checker/", "Ride height checker", "Check"),
+        ("/guides/roller-coasters-for-42-inch-kids/", "Coasters for 42-inch kids", "42\""),
+    ("/guides/roller-coasters-kids-can-ride-with-an-adult/", "Ride with a companion", "With"),
+    ("/guides/best-first-roller-coasters/", "Best first roller coasters", "1st"),
+], heading="Useful next reads", hid="fpp-rel-h")}
+<script type="application/json" id="coaster-data">{tool_data()}</script>'''
+    body += faq_html(faqs)
+    extra = '<link rel="stylesheet" href="/assets/family-park-planner.css?v=3"><script src="/assets/family-park-planner.js?v=2" defer></script>'
+    write("/tools/family-park-planner/", page("/tools/family-park-planner/", f"Family Park Planner for Kids of Different Heights | {BRAND}", "Compare 2 to 4 theme parks for riders of different heights. See coasters everyone can ride, companion rules, not-yet lists and split-group checklists.", body, [faq_ld(faqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Coaster Map family park planner", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url("/tools/family-park-planner/")}], [("/", "Home"), ("/tools/family-park-planner/", "Family park planner")], extra_head=extra, modified="2026-12-23"))
+
 def home():
     tallest = sorted([c for c in ALL if c["height"]], key=lambda c: -c["height"])[:5]
     fastest = sorted([c for c in ALL if c["speed"]], key=lambda c: -c["speed"])[:5]
@@ -629,14 +671,14 @@ def home():
     cards = "".join(f'<li class="card"><h3><a href="/parks/{p["slug"]}/">{E(p["name"])}</a></h3><p>{len(p["coasters"])} coaster{"s" if len(p["coasters"]) != 1 else ""} · {E(p["loc"].split(", ")[-1])}</p></li>' for p in PARKS)
     body = f'''<section class="hero"><h1>Every roller coaster at the big theme parks, mapped and explained</h1>
 <p class="answer">Coaster Map answers the questions you have in the queue: <strong>how tall do you have to be, how fast does it go, how scary is it and where should you sit?</strong> {len(ALL)} coasters at {len(PARKS)} parks so far, with height rules from official park pages and stats from the Roller Coaster DataBase.</p>
-<p class="btnrow"><a class="btn" href="/height-checker/">Check what my child can ride</a> <a class="btn alt" href="/map/">Open the coaster map</a> <a class="btn alt" href="/quiz/">Take the coaster quiz</a></p></section>
+<p class="btnrow"><a class="btn" href="/height-checker/">Check what my child can ride</a> <a class="btn alt" href="/tools/family-park-planner/">Plan a park day for mixed heights</a> <a class="btn alt" href="/map/">Open the coaster map</a> <a class="btn alt" href="/quiz/">Take the coaster quiz</a></p></section>
 <h2>Park guides</h2><ul class="cards">{cards}</ul>
 <div class="grid3"><section><h2>Tallest coasters</h2><ol>{li(tallest, lambda c: ft(c["height"]))}</ol></section>
 <section><h2>Fastest coasters</h2><ol>{li(fastest, lambda c: mph(c["speed"]))}</ol></section>
 <section><h2>Lowest height requirements</h2><ol>{li(kid, lambda c: hshort(c["hr"]))}</ol></section></div>
-<section><h2>Popular guides</h2><ul class="cols"><li><a href="/guides/roller-coasters-for-42-inch-kids/">Coasters for 42-inch kids</a></li><li><a href="/guides/roller-coasters-for-44-inch-kids/">Coasters for 44-inch kids</a></li><li><a href="/guides/roller-coasters-for-46-inch-kids/">Coasters for 46-inch kids</a></li><li><a href="/guides/roller-coasters-for-48-inch-kids/">Coasters for 48-inch kids</a></li><li><a href="/height-checker/">Ride height checker + CSV dataset</a></li><li><a href="/guides/best-first-roller-coasters/">Best first roller coasters</a></li><li><a href="/guides/tallest-roller-coasters/">Tallest roller coasters</a></li><li><a href="/guides/fastest-roller-coasters/">Fastest roller coasters</a></li><li><a href="/guides/most-intense-roller-coasters/">Most intense roller coasters</a></li><li><a href="/guides/roller-coaster-types/">Roller coaster types explained</a></li><li><a href="/guides/how-to-not-be-scared-of-roller-coasters/">How to not be scared of roller coasters</a></li><li><a href="/guides/best-seat-on-a-roller-coaster/">Best seat on a roller coaster</a></li><li><a href="/guides/world-record-roller-coasters/">World record roller coasters</a></li><li><a href="/guides/roller-coaster-manufacturers/">Roller coaster manufacturers</a></li><li><a href="/guides/roller-coaster-glossary/">Roller coaster glossary</a></li><li><a href="/guides/theme-parks-with-the-most-roller-coasters/">Theme parks with the most coasters</a></li><li><a href="/guides/">All guides</a></li></ul></section>
+<section><h2>Popular guides</h2><ul class="cols"><li><a href="/guides/roller-coasters-for-42-inch-kids/">Coasters for 42-inch kids</a></li><li><a href="/guides/roller-coasters-for-44-inch-kids/">Coasters for 44-inch kids</a></li><li><a href="/guides/roller-coasters-for-46-inch-kids/">Coasters for 46-inch kids</a></li><li><a href="/guides/roller-coasters-for-48-inch-kids/">Coasters for 48-inch kids</a></li><li><a href="/height-checker/">Ride height checker + CSV dataset</a></li><li><a href="/tools/family-park-planner/">Family park planner</a></li><li><a href="/guides/best-first-roller-coasters/">Best first roller coasters</a></li><li><a href="/guides/tallest-roller-coasters/">Tallest roller coasters</a></li><li><a href="/guides/fastest-roller-coasters/">Fastest roller coasters</a></li><li><a href="/guides/most-intense-roller-coasters/">Most intense roller coasters</a></li><li><a href="/guides/roller-coaster-types/">Roller coaster types explained</a></li><li><a href="/guides/how-to-not-be-scared-of-roller-coasters/">How to not be scared of roller coasters</a></li><li><a href="/guides/best-seat-on-a-roller-coaster/">Best seat on a roller coaster</a></li><li><a href="/guides/world-record-roller-coasters/">World record roller coasters</a></li><li><a href="/guides/roller-coaster-manufacturers/">Roller coaster manufacturers</a></li><li><a href="/guides/roller-coaster-glossary/">Roller coaster glossary</a></li><li><a href="/guides/theme-parks-with-the-most-roller-coasters/">Theme parks with the most coasters</a></li><li><a href="/guides/">All guides</a></li></ul></section>
 <section><h2>How we check facts</h2><p>Every height requirement links to the park page it came from, and every stat links to its RCDB entry. If we can't verify a number, we leave it out rather than guess. Read our <a href="/methodology/">sources and methods</a>.</p></section>'''
-    write("/", page("/", f"{BRAND}: Roller Coaster Height Requirements, Stats & Maps", f"Height requirements, stats, intensity and best seats for {len(ALL)} roller coasters at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more, with interactive park maps.", body, modified="2026-11-21"))
+    write("/", page("/", f"{BRAND}: Roller Coaster Height Requirements, Stats & Maps", f"Height requirements, stats, intensity and best seats for {len(ALL)} roller coasters at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more, with interactive park maps.", body, modified="2026-12-23"))
 
 def simple(path, title, desc, h1, inner, crumbs_name=None, legal=False, noindex=False):
     body = f'<article class="prose"><h1>{E(h1)}</h1>{inner}' + (f'<p class="legal-line">{LEGAL_LINE}</p>' if legal else "") + "</article>"
@@ -755,7 +797,7 @@ def extras():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{url(p)}</loc><lastmod>{m}</lastmod></url>\n" for p, m in PAGES) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
     llms = [f"# {BRAND}", "", f"> Coaster Map (coastermap.com) maps and describes the roller coasters at major theme parks: height requirements (from official park pages), stats (from RCDB), intensity, who each ride suits and seat guidance. {len(ALL)} coasters at {len(PARKS)} parks as of {CHECKED}.", "",
-            "Not affiliated with any park. Ride rules change; confirm with the park.", "", "## Tools", f"- [Ride height checker]({url('/height-checker/')})", f"- [Official height requirements CSV]({url(HEIGHTS_CSV)})", f"- [Coaster map]({url('/map/')})", f"- [Which coaster should you ride? quiz]({url('/quiz/')})", f"- [All coasters]({url('/coasters/')})", f"- [Sources and methods]({url('/methodology/')})", "", "## Guides"]
+            "Not affiliated with any park. Ride rules change; confirm with the park.", "", "## Tools", f"- [Ride height checker]({url('/height-checker/')})", f"- [Family park planner]({url('/tools/family-park-planner/')})", f"- [Official height requirements CSV]({url(HEIGHTS_CSV)})", f"- [Coaster map]({url('/map/')})", f"- [Which coaster should you ride? quiz]({url('/quiz/')})", f"- [All coasters]({url('/coasters/')})", f"- [Sources and methods]({url('/methodology/')})", "", "## Guides"]
     for path, h1, blurb, _group in GUIDES:
         llms.append(f"- [{h1}]({url(path)}): {blurb}")
     llms += ["", "## Parks"]
@@ -778,5 +820,5 @@ if __name__ == "__main__":
     for p in PARKS:
         for c in p["coasters"]: coaster_page(c)
         park_page(p)
-    parks_index(); all_coasters(); map_page(); height_checker(); quiz(); home(); about_legal(); not_found(); extras()
+    parks_index(); all_coasters(); map_page(); height_checker(); quiz(); family_park_planner(); home(); about_legal(); not_found(); extras()
     print(len(PAGES), "pages;", ncsv, "height CSV rows")
