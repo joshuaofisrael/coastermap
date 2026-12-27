@@ -1110,3 +1110,25 @@ CSV unchanged: 1,373 rows. No height values changed.
 - https://coastermap.com/guides/roller-coasters-for-46-inch-kids/ | Roller Coasters a 46-Inch (117 cm) Child Can Ride | PR pending | gate pending | 200 pending | IndexNow pending
 - https://coastermap.com/guides/best-first-roller-coasters/ | Best First Roller Coasters for Kids and Nervous Riders | refresh, same PR
 
+## 27 Dec 2026 (batched daily SEO): Premier Rides manufacturer upgrade, Mack Rides refresh
+
+**Why:** `premier rides` gets impressions at position 70.9 (24 Dec brief) and the guide was still dated 18 Dec with the plain generic manufacturer treatment. "Coastermap" itself sits at position 5.1 (21 Dec log), so no other query is in the 8 to 25 band today; this is the one planned evergreen upgrade. Refresh target: `/guides/mack-rides-roller-coasters/`, to confirm it links the other manufacturer guides. No open compliance gaps to fix (none logged).
+
+**1. Upgrade `/guides/premier-rides-roller-coasters/`**
+Added company history from Premier Rides' own site (https://premier-rides.com/about/, checked 27 Dec 2026): founded 1995, headquartered at 1007 East Pratt Street, Baltimore, Maryland, offices also in Europe and China, president Jim Seay, member of IAAPA, ASTM F24, AIMS and TEA. Re-read https://rcdb.com/6848.htm the same day: still lists the firm as in business since 1994 (a year earlier than its own stated founding), 40 roller coasters built, 46 locations, 35 still standing, modelled as Sky Rocket II (11), Catapult Launch Coaster (5), LIM Shuttle Loop Coaster (3), Liquid Coaster (2), Dueling LIM Shuttle Loop Coaster (1), Standard Coaster (1), Sky Rocket I (1) and Sky Rocket III (1); added a FAQ on the one-year gap between the two sources. Added the model-family paragraph from Premier's products page (https://premier-rides.com/products/, checked 27 Dec 2026): Sky Rocket II, the AlpenFury-style Dual Launch Coaster, the Ice Breaker-style Quadruple Launch Coaster, the Mobius Racing Launch Coaster (West Coast Racers) and the Epiq-style World Record Indoor Launch Coaster, each linked to a coaster we cover where one exists. datePublished stays 2026-11-10; dateModified, byline and sitemap lastmod are 2026-12-27.
+
+**2. New "Compare manufacturers" box**
+Added `compare_makers_box()` in `explainers.py`: a check-another-styled aside linking every other manufacturer guide, closest comparisons first. Used on the Premier Rides page (Mack Rides and Gerstlauer first, matching the "similar manufacturer pages" note) and on the Mack Rides refresh (Premier Rides and Gerstlauer first). Not added to the other 6 manufacturer pages today, to keep today's diff to the two pages in the brief; their sitemap lastmod is unchanged.
+
+**3. Refresh `/guides/mack-rides-roller-coasters/`**
+Confirmed and widened its manufacturer cross-links via the new compare box (now links all 7 other makers, not just the default 3). Added an in-text link from its two Swedish coasters, Helix (Liseberg) and Gruvbanan (Skara Sommarland), to `/guides/roller-coasters-in-sweden/`, which Search Console shows discovered but not indexed; no height or stat values changed. datePublished stays 2026-11-10; dateModified, byline and sitemap lastmod are 2026-12-27.
+
+**4. Not done today**
+`/guides/what-is-a-wing-coaster/` ("wingcoaster") and `/guides/most-intense-roller-coasters/` ("ride forces database") are noted in the brief as other 8-to-25 queries but were left for a later batch; today's single substantive upgrade is Premier Rides, per the brief.
+
+**Checks:** `python3 _build/build.py` (1,875 sitemap URLs; 1,373 CSV rows) then `python3 _build/check.py`: 1,877 files, 0 issues. dup.py was not in this environment. No photos; no AI-image labels added. GA4, Cloudflare beacon, ads.txt and the legal footer line unchanged.
+
+## Covered 2026-12-27
+- https://coastermap.com/guides/premier-rides-roller-coasters/ | Premier Rides Roller Coasters: Every Ride & Height Rule | upgrade, PR pending
+- https://coastermap.com/guides/mack-rides-roller-coasters/ | Mack Rides Roller Coasters: Every Ride & Height Rule | refresh, same PR
+

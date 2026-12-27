@@ -427,6 +427,14 @@ def maker_path(c):
     for mk, slug, label, *_ in MAKERS:
         if c["make"] == mk: return f"/guides/{slug}-roller-coasters/", f"{label} roller coasters"
     return None
+def compare_makers_box(current_slug, featured=()):
+    """Compare/check-another box for a manufacturer page: links to every other maker guide, closest comparisons first."""
+    others = [(slug, label) for mk, slug, label, *_ in MAKERS if slug != current_slug]
+    order = {s: i for i, s in enumerate(featured)}
+    others.sort(key=lambda x: order.get(x[0], 99))
+    links = " · ".join(f'<a href="/guides/{s}-roller-coasters/">{E(l)}</a>' for s, l in others)
+    return (f'<aside class="check-another" aria-labelledby="cmp-makers-h"><h2 id="cmp-makers-h">Compare manufacturers</h2>'
+            f'<p>See every ride we cover from the other builders on {BRAND}:</p><p class="ca-links">{links}</p></aside>')
 def maker_pages():
     from collections import Counter
     hub = []
@@ -459,13 +467,37 @@ def maker_pages():
                 ("/guides/premier-rides-roller-coasters/", "Premier Rides roller coasters", "Premier"),
                 ("/guides/rocky-mountain-construction-roller-coasters/", "RMC roller coasters", "RMC"),
             ])
+        elif slug == "premier-rides":
+            # Premier Rides' own About and Products pages (premier-rides.com), checked 27 Dec 2026; RCDB company page https://rcdb.com/6848.htm re-read the same day.
+            extra_p = (f'<p>Premier Rides\' own <a href="https://premier-rides.com/about/" rel="nofollow noopener" target="_blank">About page</a> says the company was founded in 1995 and is headquartered at 1007 East Pratt Street in Baltimore, Maryland, with additional offices in Europe and China and a presence that reaches Canada, Finland, Germany, India, Indonesia, Mexico, Qatar, Singapore and the United Kingdom. Jim Seay is listed as president, and the company is a member of IAAPA, ASTM F24, AIMS and the Themed Entertainment Association (checked 27 Dec 2026).</p>'
+                       f'<p>The <a href="https://rcdb.com{rid}" rel="nofollow noopener" target="_blank">RCDB company page</a>, re-read 27 Dec 2026, lists Premier Rides as in business since 1994, a year earlier than the company\'s own stated founding date, with 40 roller coasters built worldwide, 46 locations and 35 still standing. RCDB groups those rides under Sky Rocket II (11), Catapult Launch Coaster (5), LIM Shuttle Loop Coaster (3), Liquid Coaster (2), Dueling LIM Shuttle Loop Coaster (1), Standard Coaster (1), Sky Rocket I (1) and Sky Rocket III (1).</p>'
+                       f'<p>Premier\'s <a href="https://premier-rides.com/products/" rel="nofollow noopener" target="_blank">current products page</a>, also checked 27 Dec 2026, lists the model families it still markets: the twisting Sky Rocket II <a href="/guides/what-is-a-launch-coaster/">launch coaster</a>, built on {BRAND} as {clink(by_name("Tigris"))}, {clink(by_name("Tempesto"))}, {clink(by_name("Electric Eel"))} and {clink(by_name("Sky Scream"))} among others; the newer AlpenFury-style Dual Launch Coaster; the Ice Breaker-style Quadruple Launch Coaster; the Mobius Racing Launch Coaster used on {clink(by_name("West Coast Racers"))}; and the indoor Epiq-style World Record Indoor Launch Coaster. Nearly every recent Premier Rides installation starts with a launch rather than a lift hill, which fits the firm\'s original LIM and LSM specialty.</p>'
+                       f'<p>Premier Rides builds a similar range of mid-size launch and family coasters to Germany\'s <a href="/guides/mack-rides-roller-coasters/">Mack Rides</a> and <a href="/guides/gerstlauer-roller-coasters/">Gerstlauer</a>, both of which also mix custom layouts with repeatable models; see those guides for how their ranges and height rules compare.</p>'
+                       + compare_makers_box(slug, featured=("mack-rides", "gerstlauer")))
+            page_kw = dict(modified="2026-12-27", verified="27 Dec 2026", mid_related=[
+                ("/guides/what-is-a-launch-coaster/", "What is a launch coaster?", "Launch"),
+                ("/guides/mack-rides-roller-coasters/", "Mack Rides roller coasters", "Mack"),
+                ("/guides/gerstlauer-roller-coasters/", "Gerstlauer roller coasters", "Gerst"),
+                ("/guides/roller-coaster-manufacturers/", "All roller coaster manufacturers", "Makers"),
+            ], related=[
+                ("/guides/intamin-roller-coasters/", "Intamin roller coasters", "Intamin"),
+                ("/guides/bolliger-mabillard-roller-coasters/", "B&M roller coasters", "B&M"),
+                ("/guides/rocky-mountain-construction-roller-coasters/", "RMC roller coasters", "RMC"),
+                ("/guides/vekoma-roller-coasters/", "Vekoma roller coasters", "Vekoma"),
+            ])
+        elif slug == "mack-rides":
+            # Refresh 27 Dec 2026: confirmed cross-links to the other manufacturer guides (compare box below) and pointed the Sweden cluster's two Mack Rides coasters at the regional guide, which GSC shows discovered but not yet indexed.
+            extra_p = (f'<p>Of the {label} coasters we cover, two are at Swedish parks: {clink(by_name("Helix", "liseberg"))}, the ride with the most inversions in this list, and the family-friendly {clink(by_name("Gruvbanan", "skara-sommarland"))}. See every coaster we track in the country on the <a href="/guides/roller-coasters-in-sweden/">roller coasters in Sweden</a> guide.</p>'
+                       + compare_makers_box(slug, featured=("premier-rides", "gerstlauer")))
+            page_kw = dict(modified="2026-12-27", verified="27 Dec 2026")
         body = (f'<h2>About {E(label)}</h2><p>{E(blurb)} {E(rcdb_line)}</p>{extra_p}<h2>{E(label)} coasters by the numbers</h2><ul><li><strong>{len(cs)}</strong> coasters on {BRAND} at <strong>{len(parks)}</strong> parks.</li>'
                 + (f'<li>Opened between {yrs[0]} and {yrs[-1]}.</li>' if yrs else "") + (f'<li>Tallest: {clink(tall)}, {ftm(tall["height"])}.</li>' if tall else "") + (f'<li>Fastest: {clink(fast)}, {mphk(fast["speed"])}.</li>' if fast else "")
                 + (f'<li>Most inversions: {clink(inv)}, {inv["inversions"]}.</li>' if inv else "") + (f'<li>Lowest height requirement: {clink(lo)}, {hs(lo["hr"])}.</li>' if lo else "") + "</ul>"
                 + ('<h2>Most common models</h2><ul>' + "".join(f"<li>{E(m)}: {n}</li>" for m, n in models) + "</ul>" if models else "")
                 + f'<h2>Every {E(label)} coaster on {BRAND}</h2>{coaster_table(cs, show_park=True)}<p>Manufacturer, model and statistics come from each coaster\'s RCDB entry; see the <a href="https://rcdb.com{rid}" rel="nofollow noopener" target="_blank">RCDB page for {E(label)}</a> for its full worldwide list.</p>')
-        faqs = [(f"Who is {label}?", f"{blurb} {rcdb_line}"), (f"How many {label} roller coasters are on Coaster Map?", f"{len(cs)}, at {len(parks)} parks, as of {CHECKED}." if slug != "arrow-dynamics" else f"{len(cs)} at parks on Coaster Map, as of 20 Nov 2026. RCDB's own company page, re-read that day, counts 98 built and 65 still standing.")]
+        faqs = [(f"Who is {label}?", f"{blurb} {rcdb_line}"), (f"How many {label} roller coasters are on Coaster Map?", f"{len(cs)} at parks on Coaster Map, as of 20 Nov 2026. RCDB's own company page, re-read that day, counts 98 built and 65 still standing." if slug == "arrow-dynamics" else f"{len(cs)}, at {len(parks)} parks, as of {page_kw.get('verified', CHECKED)}.")]
         if tall: faqs.append((f"What is the tallest {label} roller coaster on Coaster Map?", f"{tall['name']} at {pk(tall)['name']}, {ftm(tall['height'])} according to RCDB."))
+        if slug == "premier-rides": faqs.append(("When was Premier Rides founded?", "Premier Rides' own site says 1995. RCDB's company page lists the firm as in business since 1994."))
         title = f"{label} Roller Coasters: Every Ride & Height Rule | {BRAND}"
         if len(title) > 70: title = f"{label} Roller Coasters | {BRAND}"
         qpage(f"{slug}-roller-coasters", title, f"Who {label} is and all {len(cs)} {label} roller coasters on Coaster Map, with height requirements, stats, models and the tallest and fastest.",
