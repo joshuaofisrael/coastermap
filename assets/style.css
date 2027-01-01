@@ -47,3 +47,16 @@ footer.site{background:var(--navy);color:#f1f1f6;padding:1.5rem 0;margin-top:2re
 .check-another h2,.cite-box h2{margin:.1rem 0 .4rem;font-size:1.15rem}
 .ca-links{display:flex;flex-wrap:wrap;gap:.35rem .55rem;margin:.4rem 0 0;font-weight:600}
 @media (max-width:560px){.rel-thumb,.rel-thumb svg{width:72px;height:48px}.next-reads-list{grid-template-columns:1fr}}
+/* Consent banner + legal-hold notices */
+#cm-consent{position:fixed;z-index:10000;left:0;right:0;bottom:0;background:rgba(20,33,61,.97);color:#f1f1f6;padding:1rem;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+#cm-consent[hidden]{display:none!important}
+.cm-consent-inner{max-width:1100px;margin:0 auto}
+.cm-consent-inner p{margin:.35rem 0}
+.cm-consent-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.6rem}
+.cm-consent-actions .btn,.cm-consent-actions .btn.alt{min-width:7rem}
+.cm-consent-privacy{color:#ffd27a;margin-left:.2rem}
+.legal-hold{border:2px solid var(--navy);background:#fff8e8;border-radius:8px;padding:.9rem 1rem;margin:1rem 0}
+.legal-hold h2,.legal-hold h3{margin-top:0}
+.legal-hold-suppressed{display:none!important}
+.corrections{border-top:2px solid var(--line);margin:2rem 0 0;padding-top:1rem}
+.corrections h2{font-size:1.15rem;margin-top:0}

@@ -1,0 +1,9 @@
+{
+  "LEGAL_HOLD_RCDB": false,
+  "policy_updated": "2027-01-01",
+  "policy": "Public facts stay with source credit/link. Take down only clearly owned/protected material (photos, word-for-word text, distinctive analysis, or reuse expressly prohibited by cited terms).",
+  "rcdb_terms_url": "https://rcdb.com/tou.htm",
+  "rcdb_note": "RCDB TOU states constructing other websites/databases requires prior written permission; under owner 1 Jan 2027 policy, factual stats/names/dates/locations remain published with RCDB credit/links. Evidence archive kept under _legal_hold/rcdb_source/.",
+  "hold_path": "/_legal_hold/rcdb_source/",
+  "protected_material_found_published": []
+}
