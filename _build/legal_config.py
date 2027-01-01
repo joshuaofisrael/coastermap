@@ -1,8 +1,9 @@
-"""Legal-gate feature flags for Coaster Map. Reversible holds only — no destructive deletion."""
+"""Legal-gate feature flags for Coaster Map (owner policy 1 Jan 2027)."""
 
-# RCDB TOU (https://rcdb.com/tou.htm): constructing other databases/websites/apps needs prior written permission.
-# No written commercial rights found in-repo → hold RCDB-derived published outputs.
-LEGAL_HOLD_RCDB = True
+# Public facts (stats, dates, names, locations, heights, speeds) stay with source credit.
+# Do not withhold factual RCDB-sourced pages merely because the same facts appear on RCDB.
+# Residual TOU risk for constructing a website from RCDB content remains for counsel; see LEGAL_GATE_REPORT.md.
+LEGAL_HOLD_RCDB = False
 
 # Nonessential analytics must not load before consent (Consent Mode v2 denied defaults).
 REQUIRE_ANALYTICS_CONSENT = True

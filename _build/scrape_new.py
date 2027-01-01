@@ -1,6 +1,3 @@
-"""LEGAL HOLD: RCDB scraping disabled while LEGAL_HOLD_RCDB is true. Original preserved in _legal_hold/rcdb_source/scrape_new.py."""
-raise SystemExit("LEGAL_HOLD_RCDB: RCDB scraping is disabled. See _legal_hold/README.md")
-
 """Scrape additional parks from RCDB and merge into rcdb.json (same fields as scrape_rcdb.py + former.py)."""
 import re, json, time, sys, os, urllib.request, html as H
 UA={'User-Agent':'Mozilla/5.0 (CoasterMap research; contact via coastermap.com)'}

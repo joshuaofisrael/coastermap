@@ -58,3 +58,5 @@ footer.site{background:var(--navy);color:#f1f1f6;padding:1.5rem 0;margin-top:2re
 .legal-hold{border:2px solid var(--navy);background:#fff8e8;border-radius:8px;padding:.9rem 1rem;margin:1rem 0}
 .legal-hold h2,.legal-hold h3{margin-top:0}
 .legal-hold-suppressed{display:none!important}
+.corrections{border-top:2px solid var(--line);margin:2rem 0 0;padding-top:1rem}
+.corrections h2{font-size:1.15rem;margin-top:0}

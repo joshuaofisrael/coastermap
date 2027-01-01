@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T02:39:37.879Z",
+  "generatedAt": "2027-01-01T06:31:34.145Z",
   "note": "Real geo-IP cannot be simulated; EEA-like uses de-DE + Europe/Berlin only.",
   "local": {
     "us": {
@@ -52,27 +52,27 @@
           "name": "after_accept",
           "trackingRequests": [
             "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY",
-            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798771183171&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=2075485899.1798771183&frm=0&ngs=1&pscdl=denied&rcb=18&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120385422~121049589~125040403~125040411&sid=1798771183&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=753"
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6ch0h2v9287781322za208zd9287781322xf1&_p=1798785099409&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=1703836962.1798785100&frm=0&ngs=1&pscdl=denied&rcb=0&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120385423~121049589~125040403~125040411&sid=1798785099&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=781"
           ],
           "allRequestCount": 8,
           "label": "after_accept",
           "cookies": [
             {
               "name": "_ga_CWQBJQ6YZY",
-              "value": "GS2.1.s1798771183$o1$g0$t1798771183$j60$l0$h0",
+              "value": "GS2.1.s1798785099$o1$g0$t1798785099$j60$l0$h0",
               "domain": "127.0.0.1",
               "path": "/",
-              "expires": 1833331183.322306,
+              "expires": 1833345099.58547,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
             },
             {
               "name": "_ga",
-              "value": "GA1.1.2075485899.1798771183",
+              "value": "GA1.1.1703836962.1798785100",
               "domain": "127.0.0.1",
               "path": "/",
-              "expires": 1833331183.322598,
+              "expires": 1833345099.58589,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
@@ -139,27 +139,27 @@
           "name": "after_accept",
           "trackingRequests": [
             "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY",
-            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798771189653&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=2138092481.1798771190&frm=0&ngs=1&pscdl=denied&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616986~115938466~115938468~120385423~121049589~124411063~124896445~125040403~125040411&sid=1798771189&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=734"
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798785105858&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=707502926.1798785106&frm=0&ngs=1&pscdl=denied&rcb=12&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616986~115938465~115938469~120385423~121049589~125040403~125040411&sid=1798785106&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=744"
           ],
           "allRequestCount": 8,
           "label": "after_accept",
           "cookies": [
             {
               "name": "_ga_CWQBJQ6YZY",
-              "value": "GS2.1.s1798771189$o1$g0$t1798771189$j60$l0$h0",
+              "value": "GS2.1.s1798785106$o1$g0$t1798785106$j60$l0$h0",
               "domain": "127.0.0.1",
               "path": "/",
-              "expires": 1833331189.799398,
+              "expires": 1833345106.013591,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
             },
             {
               "name": "_ga",
-              "value": "GA1.1.2138092481.1798771190",
+              "value": "GA1.1.707502926.1798785106",
               "domain": "127.0.0.1",
               "path": "/",
-              "expires": 1833331189.799914,
+              "expires": 1833345106.014074,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
@@ -230,27 +230,27 @@
           "name": "after_accept",
           "trackingRequests": [
             "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY",
-            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798771196371&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=946808384.1798771197&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938466~115938469~120385423~121049589~125040403~125040411&sid=1798771196&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=1020"
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798785112523&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=535429112.1798785113&frm=0&ngs=1&pscdl=denied&rcb=18&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~119404696~120385423~121049589~125040403~125040411&sid=1798785112&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=987"
           ],
           "allRequestCount": 8,
           "label": "after_accept",
           "cookies": [
             {
               "name": "_ga",
-              "value": "GA1.1.946808384.1798771197",
+              "value": "GA1.1.535429112.1798785113",
               "domain": "127.0.0.1",
               "path": "/",
-              "expires": 1833331196.551651,
+              "expires": 1833345112.691381,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
             },
             {
               "name": "_ga_CWQBJQ6YZY",
-              "value": "GS2.1.s1798771196$o1$g0$t1798771196$j60$l0$h0",
+              "value": "GS2.1.s1798785112$o1$g0$t1798785112$j60$l0$h0",
               "domain": "127.0.0.1",
               "path": "/",
-              "expires": 1833331196.565777,
+              "expires": 1833345112.701588,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
@@ -281,27 +281,27 @@
           "name": "first_load_before_interaction",
           "trackingRequests": [
             "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY",
-            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798771197804&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=205159478.1798771198&frm=0&ngs=1&pscdl=noapi&rcb=12&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120385423~121049589~124896446~125040403~125040411&sid=1798771197&sct=1&seg=0&dl=https%3A%2F%2Fcoastermap.com%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=293"
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798785113955&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=714957199.1798785114&frm=0&ngs=1&pscdl=noapi&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120385423~121049589~124896446~125040403~125040411&sid=1798785114&sct=1&seg=0&dl=https%3A%2F%2Fcoastermap.com%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=282"
           ],
           "allRequestCount": 8,
           "label": "first_load_before_interaction",
           "cookies": [
             {
               "name": "_ga_CWQBJQ6YZY",
-              "value": "GS2.1.s1798771197$o1$g0$t1798771197$j60$l0$h0",
+              "value": "GS2.1.s1798785114$o1$g0$t1798785114$j60$l0$h0",
               "domain": ".coastermap.com",
               "path": "/",
-              "expires": 1833331197.913841,
+              "expires": 1833345114.047381,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
             },
             {
               "name": "_ga",
-              "value": "GA1.1.205159478.1798771198",
+              "value": "GA1.1.714957199.1798785114",
               "domain": ".coastermap.com",
               "path": "/",
-              "expires": 1833331197.914155,
+              "expires": 1833345114.047883,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
@@ -321,20 +321,20 @@
           "cookies": [
             {
               "name": "_ga_CWQBJQ6YZY",
-              "value": "GS2.1.s1798771197$o1$g0$t1798771197$j60$l0$h0",
+              "value": "GS2.1.s1798785114$o1$g0$t1798785114$j60$l0$h0",
               "domain": ".coastermap.com",
               "path": "/",
-              "expires": 1833331197.913841,
+              "expires": 1833345114.047381,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
             },
             {
               "name": "_ga",
-              "value": "GA1.1.205159478.1798771198",
+              "value": "GA1.1.714957199.1798785114",
               "domain": ".coastermap.com",
               "path": "/",
-              "expires": 1833331197.914155,
+              "expires": 1833345114.047883,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
@@ -354,20 +354,20 @@
           "cookies": [
             {
               "name": "_ga_CWQBJQ6YZY",
-              "value": "GS2.1.s1798771197$o1$g0$t1798771197$j60$l0$h0",
+              "value": "GS2.1.s1798785114$o1$g0$t1798785114$j60$l0$h0",
               "domain": ".coastermap.com",
               "path": "/",
-              "expires": 1833331197.913841,
+              "expires": 1833345114.047381,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
             },
             {
               "name": "_ga",
-              "value": "GA1.1.205159478.1798771198",
+              "value": "GA1.1.714957199.1798785114",
               "domain": ".coastermap.com",
               "path": "/",
-              "expires": 1833331197.914155,
+              "expires": 1833345114.047883,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
@@ -389,20 +389,20 @@
           "cookies": [
             {
               "name": "_ga",
-              "value": "GA1.1.205159478.1798771198",
+              "value": "GA1.1.714957199.1798785114",
               "domain": ".coastermap.com",
               "path": "/",
-              "expires": 1833331202.34636,
+              "expires": 1833345118.45536,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
             },
             {
               "name": "_ga_CWQBJQ6YZY",
-              "value": "GS2.1.s1798771197$o1$g1$t1798771202$j55$l0$h0",
+              "value": "GS2.1.s1798785114$o1$g1$t1798785118$j56$l0$h0",
               "domain": ".coastermap.com",
               "path": "/",
-              "expires": 1833331202.346215,
+              "expires": 1833345118.45519,
               "httpOnly": false,
               "secure": false,
               "sameSite": "Lax"
