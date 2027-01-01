@@ -1110,3 +1110,15 @@ CSV unchanged: 1,373 rows. No height values changed.
 - https://coastermap.com/guides/roller-coasters-for-46-inch-kids/ | Roller Coasters a 46-Inch (117 cm) Child Can Ride | PR pending | gate pending | 200 pending | IndexNow pending
 - https://coastermap.com/guides/best-first-roller-coasters/ | Best First Roller Coasters for Kids and Nervous Riders | refresh, same PR
 
+## 1 Jan 2027 SEO: block zones, Brazil regions, g force, height recheck
+
+Live HTML was used as the base because main was behind the live site. No full rebuild.
+
+- New guide `/guides/how-roller-coaster-block-zones-work/`: how block zones keep trains apart, from HSE PM68, ISO 17842-1, Malaysia DOSH, ASTM F2291, the 2016 Smiler sentencing remarks and the Intamin brochure.
+- `/guides/roller-coasters-in-brazil/`: regional lists for São Paulo and Santa Catarina, using each park's official location page.
+- `/guides/most-intense-roller-coasters/`: explains g force and intensity from ASTM F2291, RCDB published peaks, Intamin's 4.5 g brochure figure and ISO brake deceleration limits.
+- `/guides/roller-coaster-height-requirements-explained/`: rechecked Disney and Universal sources. Correction: Universal's 48 in companion line is not every coaster's minimum. Added VelociCoaster 51 in, Incredible Hulk 54 in (138 cm), shoe measurement, and Disney's official height FAQ including Barnstormer 35 inches.
+- Internal links added from the homepage, guides hub, brakes, how coasters work, stuck coaster, glossary and stomach drop pages.
+- Live pages missing from main were copied so those links stay intact: 38-inch and 52-inch guides, Intamin Accelerator guide, family park planner and its assets.
+- `python3 _build/check.py`: 0 issues. GA4 and Cloudflare beacon kept. AdSense stays detached. ads.txt unchanged. Not deployed.
+
