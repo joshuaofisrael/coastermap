@@ -17,7 +17,12 @@ LEGAL_LINE = "© 2026 Joshua Israel Ventures LLC. All rights reserved. Coaster M
 ADS_UPDATED = "2026-11-16"
 IMAGE_POLICY_ADDED = "2026-11-18"
 ADSENSE_HEAD = ''
-GA4_HEAD = """<!-- Google tag (gtag.js) -->
+try:
+    from legal_config import LEGAL_HOLD_RCDB, REQUIRE_ANALYTICS_CONSENT
+except ImportError:
+    LEGAL_HOLD_RCDB, REQUIRE_ANALYTICS_CONSENT = True, True
+# GA4 must not load before consent when REQUIRE_ANALYTICS_CONSENT is set.
+GA4_HEAD = "<!-- GA4 gated by /assets/consent.js (denied until Accept) -->" if REQUIRE_ANALYTICS_CONSENT else """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -85,12 +90,12 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, extra_head="", modif
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/">{LOGO}<span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{bc}{body}<!-- ad-slot: below-content (reserved for future use; no ad code) -->{signup_box()}</main>
-<footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong>: roller coasters at the big theme parks, mapped and explained with height requirements and stats from official park pages and the Roller Coaster DataBase. Not affiliated with any park. Ride rules change, so always check with the park.</p>
+<footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong>: roller coasters at the big theme parks, mapped and explained with height requirements from official park pages{" (RCDB-derived stats on legal hold)" if LEGAL_HOLD_RCDB else " and stats from the Roller Coaster DataBase"}. Not affiliated with any park. Ride rules change, so always check with the park.</p>
 <section class="contact-us" aria-labelledby="contact-us"><h2 id="contact-us">Contact us</h2><p>Corrections, questions or a park you want next? Use our <a href="/contact/">contact form</a>.</p></section>
 <p class="flinks"><a href="/about/">About</a> | <a href="/methodology/">Sources and methods</a> | <a href="/terms/">Terms of use</a> | <a href="/privacy/">Privacy</a> | <a href="/disclaimer/">Disclaimer</a> | <a href="/image-policy/">Image policy</a> | <a href="/ad-disclosure/">Advertising disclosure</a> | <a href="/copyright/">Copyright and DMCA</a> | <a href="/credits/">Credits</a> | <a href="/contact/">Contact</a></p>
 {f'<p class="legal-line">{LEGAL_LINE}</p>' if legal else ''}</div></footer>
-<script src="/assets/site.js?v=3" defer></script>{beacon}
-</body></html>'''
+<script src="/assets/consent.js?v=1" defer></script><script src="/assets/site.js?v=4" defer></script>{beacon}
+</body></html>'''.replace('/assets/style.css?v=3', '/assets/style.css?v=4')
 
 # ---------- helpers ----------
 HEIGHTS_CSV = "/assets/official-coaster-height-requirements.csv"
@@ -556,9 +561,21 @@ def map_page():
     write("/map/", page("/map/", f"Theme Park Roller Coaster Map | {BRAND}", f"Interactive map of {len(ALL)} roller coasters at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more parks.", body, None, [("/", "Home"), ("/map/", "Coaster map")], LEAFLET_HEAD))
 
 def tool_data():
-    return json.dumps([dict(n=c["name"], p=c["park_name"], ps=c["park"], u=coaster_path(c), min=c["hr"]["min"] if c["hr"] else None,
-        am=c["hr"]["acc_min"] if c["hr"] else None, ax=c["hr"]["acc_max"] if c["hr"] else None, mx=c["hr"]["max"] if c["hr"] else None, mu=("cm" if c["hr"] and metric(c["hr"]) else None),
-        s=c["scale"], i=c["inversions"], h=c["height"], v=c["speed"], y=year(c)) for c in ALL], ensure_ascii=False)
+    # Height checker / tools: official height fields only when RCDB hold is active.
+    rows = []
+    for c in ALL:
+        row = dict(
+            n=c["name"], p=c["park_name"], ps=c["park"], u=coaster_path(c),
+            min=c["hr"]["min"] if c["hr"] else None,
+            am=c["hr"]["acc_min"] if c["hr"] else None,
+            ax=c["hr"]["acc_max"] if c["hr"] else None,
+            mx=c["hr"]["max"] if c["hr"] else None,
+            mu=("cm" if c["hr"] and metric(c["hr"]) else None),
+        )
+        if not LEGAL_HOLD_RCDB:
+            row.update(s=c["scale"], i=c["inversions"], h=c["height"], v=c["speed"], y=year(c))
+        rows.append(row)
+    return json.dumps(rows, ensure_ascii=False)
 
 def height_checker():
     opts = "".join(f'<option value="{p["slug"]}">{E(p["name"])}</option>' for p in PARKS)
@@ -574,25 +591,26 @@ def height_checker():
         ("/guides/can-you-be-too-tall-for-a-roller-coaster/", "Can you be too tall?", "Max"),
         ("/quiz/", "Which coaster should you ride?", "Quiz"),
     ], heading="Keep exploring", hid="hc-end-h")
-    body = f'''<h1>Ride height checker: which coasters can my child ride?</h1>
-<p class="answer">Enter your child's height and pick a park. We'll list every coaster they are tall enough for, the ones they can ride with a companion, and the ones to save for next year. Height rules come from official park pages, checked {CHECKED}. The same official figures are also available as a <a href="{HEIGHTS_CSV}">downloadable CSV</a> for citation.</p>
+    body = f'''<h1>Ride height checker: match a published park height rule</h1>
+<p class="answer">Enter a height and pick a park. We report only whether that height matches each coaster's published park height rule (ride-alone, companion range, or maximum). This is not permission, eligibility, or safety advice. Height rules come from official park pages, checked {CHECKED}. The same official figures are also available as a <a href="{HEIGHTS_CSV}">downloadable CSV</a> for citation.</p>
 <form id="hc" class="tool" onsubmit="return false"><div class="row"><label for="hc-h">Height</label><input id="hc-h" type="number" inputmode="decimal" min="20" max="250" step="0.5" required>
 <label for="hc-u" class="vh">Unit</label><select id="hc-u"><option value="in">inches</option><option value="cm">cm</option></select></div>
-<div class="row"><label for="hc-p">Park</label><select id="hc-p"><option value="">All parks</option>{opts}</select></div><button class="btn" type="submit">Check rides</button></form>
+<div class="row"><label for="hc-p">Park</label><select id="hc-p"><option value="">All parks</option>{opts}</select></div><button class="btn" type="submit">Compare to published rules</button></form>
 <div id="hc-out" aria-live="polite"></div>
-<p class="note"><strong>Always confirm at the ride.</strong> Parks measure at the entrance, rules change, and a ride can refuse anyone for safety reasons. Coasters with no verified requirement are listed separately so you can ask the park.</p>
+<p class="note"><strong>Rule match only.</strong> Parks measure at the entrance and may refuse any rider. Coasters without a verified published rule are not classified (fail closed)—we do not guess.</p>
 {check_another_box()}
 {mid}
-<h2>How height requirements work</h2><p>Each coaster has a minimum height set by the park and the ride maker. Some family coasters let shorter children ride with a companion (an adult or older rider), and a few kiddie coasters also have a maximum height. Our checker uses only those official numbers. For the measuring rules and companion wording, see <a href="/guides/roller-coaster-height-requirements-explained/">height requirements explained</a>.</p>
+<h2>How height requirements work</h2><p>Each coaster has a minimum height set by the park and the ride maker. Some family coasters publish a companion range, and a few kiddie coasters also have a maximum height. Our checker uses only those official numbers and never claims you may or may not ride. For the measuring rules and companion wording, see <a href="/guides/roller-coaster-height-requirements-explained/">height requirements explained</a>.</p>
 {cite_dataset_box()}
 <script type="application/json" id="coaster-data">{tool_data()}</script>'''
-    faqs = [("Where is height checked?", "At the ride entrance, by the park's ride team. Rules on footwear and re-measuring vary by park, so ask the ride team if your child is close to the line."),
+    faqs = [("Where is height checked?", "At the ride entrance, by the park's ride team. Rules on footwear and re-measuring vary by park. A published-rule match on this site is not admission."),
             ("Where do these height requirements come from?", f"From each park's official ride pages, ride guides or FAQs (for Universal Orlando parks, Visit Orlando's official coaster guide), all checked {CHECKED}. Each coaster page links its exact source, and our sources and methods page lists them all."),
-            ("Does the checker work in centimetres?", "Yes. Choose cm or inches. Parks in Europe and Asia publish rules in centimetres, and the checker compares your child's height against that official centimetre figure, so a rider exactly at the line is shown as able to ride in either unit."),
-            ("What does ride with a companion mean?", "Some family coasters let a shorter child ride if an adult or older rider sits with them. The checker lists these separately, with the companion height range the park gives. Who counts as a companion (age or height) is set by each park."),
+            ("Does the checker work in centimetres?", "Yes. Choose cm or inches. Parks in Europe and Asia publish rules in centimetres, and the checker compares against that official centimetre figure, so a height exactly at the published line is shown as matching the rule in either unit."),
+            ("What does ride with a companion mean?", "Some family coasters publish a shorter companion-range rule if an adult or older rider sits with them. The checker lists these separately. Who counts as a companion is set by each park."),
+            ("What if a rule is missing?", "We fail closed: coasters without a verified published rule are listed as not classified. We do not infer a match."),
             ("Can I download the height data?", f"Yes. The official height requirements CSV at {url(HEIGHTS_CSV)} lists every coaster we cover with a verified rule: park, ride, ride-alone height, companion range, official source URL and last verified date.")]
     body += faq_html(faqs) + end
-    write("/height-checker/", page("/height-checker/", f"Ride Height Checker: Coasters Your Child Can Ride | {BRAND}", "Enter your child's height in inches or cm and see which roller coasters they can ride at Disney, Universal, Six Flags, Cedar Point, Kings Island, SeaWorld, Busch Gardens, Hersheypark, Dollywood, Knott's and more.", body, [faq_ld(faqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Coaster Map ride height checker", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url("/height-checker/")}], [("/", "Home"), ("/height-checker/", "Height checker")], modified="2026-11-21"))
+    write("/height-checker/", page("/height-checker/", f"Ride Height Checker: Published Height Rule Match | {BRAND}", "Enter a height and see which coasters' published park height rules it matches. Not permission or safety to ride. Fail closed when a rule is unverified.", body, [faq_ld(faqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Coaster Map ride height checker", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url("/height-checker/")}], [("/", "Home"), ("/height-checker/", "Height checker")], modified="2027-01-01"))
 
 def quiz():
     opts = "".join(f'<option value="{p["slug"]}">{E(p["name"])}</option>' for p in PARKS)
@@ -702,15 +720,14 @@ def about_legal():
 <h2>Indemnity</h2><p>You agree to indemnify Joshua Israel Ventures LLC against claims arising from your misuse of the site or breach of these terms.</p>
 <h2>Governing law</h2><p>These terms are governed by the laws of the State of Florida, United States, without regard to conflict-of-law rules. Any dispute will be resolved in the state or federal courts located in Florida, and you consent to their jurisdiction.</p>
 <h2>Changes</h2><p>We may update these terms. The date above shows the latest version. Questions: use our <a href="/contact/">contact form</a>.</p>'''),
-    "/privacy/": ("Privacy Policy", f'''<p>Last updated {date_h(ADS_UPDATED)}. This policy explains how Coaster Map (coastermap.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
-<h2>Analytics</h2><p>We use Cloudflare Web Analytics to count page views. It does not use cookies or local storage and does not track you across sites; it records basic, aggregated information such as the page visited, referrer, browser type and country.</p>
+    "/privacy/": ("Privacy Policy", f'''<p>Last updated 1 Jan 2027. This policy explains how Coaster Map (coastermap.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
+<h2>Analytics</h2><p>We use Cloudflare Web Analytics to count page views. It does not use cookies or local storage and does not track you across sites; it records basic, aggregated information such as the page visited, referrer, browser type and country. Separately, optional Google Analytics 4 (measurement ID G-CWQBJQ6YZY) loads <strong>only after you Accept</strong> cookies/analytics. Until you accept—or if you Reject, withdraw via Cookie settings, or send Global Privacy Control—we keep Consent Mode defaults denied (ad_storage, analytics_storage, ad_user_data, ad_personalization) and do not fetch the gtag.js script. When Analytics runs, page_location is limited to origin + path (query strings and personal fields are stripped).</p>
 <h2>Contact form</h2><p>If you use the contact form, your name, email address and message are sent through FormSubmit (formsubmit.co), a form-to-email service, so we can reply. We use them only to respond and keep them only as long as needed.</p>
 <h2>Email sign-up</h2><p>If you sign up for new-coaster alerts, we store your email address, the date and your consent in a database run on Cloudflare Workers. We use it only to send Coaster Map updates, never sell it, and delete it when you unsubscribe or ask us to. Every email will include a way to unsubscribe.</p>
-<h2>Maps</h2><p>Interactive maps load tiles from OpenStreetMap's servers, which receive your IP address and browser details as part of the request. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>.</p>
-<h2>Games and tools</h2><p>The height checker and quiz run in your browser. Your answers are not sent to us. The trivia game may save your best streak in your browser's local storage.</p>
-<h2>Advertising</h2><p>To keep Coaster Map free, we may show advertisements served by Google AdSense. Google and other third-party vendors may use cookies and similar technologies to serve ads, measure their performance, and show ads based on your visits to this site and other websites. See <a href="https://policies.google.com/technologies/ads" rel="nofollow noopener" target="_blank">how Google uses cookies in advertising</a> and <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">how Google uses information from sites that use its services</a>.</p>
-<p>You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a>, and you can opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info/choices</a> or, in Europe, <a href="https://www.youronlinechoices.eu/" rel="nofollow noopener" target="_blank">youronlinechoices.eu</a>. Where the law requires it (for example in the European Economic Area, the United Kingdom and Switzerland), we will ask for your consent through a certified consent management platform before any advertising cookies are set, and you can change your choice at any time.</p>
-<h2>Cookies and similar technologies</h2><p>Cookies are small text files a website stores in your browser. Coaster Map itself sets no cookies for analytics. Google AdSense and other advertising partners may set cookies or use similar identifiers as described above. The trivia game may store your best score in your browser's local storage, which never leaves your device. You can block or delete cookies in your browser settings; the site works without them.</p>
+<h2>Maps</h2><p>When map tiles are shown, they load from OpenStreetMap's servers, which receive your IP address and browser details as part of the request. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>. RCDB-coordinate map pins are on legal hold.</p>
+<h2>Games and tools</h2><p>The height checker runs in your browser and compares an entered height to published park height rules only; answers are not sent to us. RCDB-based quiz/trivia features are on legal hold.</p>
+<h2>Advertising</h2><p>AdSense creatives are not currently loaded on Coaster Map (ads.txt may remain for inventory readiness). If advertising returns, nonessential ad requests will require the same Accept choice. Serving personalised ads in the EEA/UK/CH would require a Google-certified CMP; none is installed today.</p>
+<h2>Cookies and similar technologies</h2><p>Coaster Map stores your Accept/Reject choice in local storage key <code>cm_cookie_consent</code>. Google Analytics may set cookies only after Accept. Cloudflare Web Analytics does not use cookies. Equal Accept and Reject controls appear in the consent banner; Cookie settings in the footer withdraws consent. Global Privacy Control is treated as Reject.</p>
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log IP addresses for security and operations.</p>
 <h2>Your rights</h2><p>You can ask us to access, correct or delete personal information we hold about you via the <a href="/contact/">contact form</a>. Residents of some US states and other countries may have additional rights, which we will honour.</p>
 <h2>Children</h2><p>The site is for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children. The height checker does not collect or store a child's height.</p>
@@ -718,7 +735,7 @@ def about_legal():
     "/disclaimer/": ("Disclaimer", f'''<p>Last updated {date_h(TODAY)}.</p>
 <h2>Not affiliated with any park</h2><p>Coaster Map is an independent site. It is not affiliated with, endorsed by or sponsored by any of the parks or operators it covers, including {E(AFFIL)}, by any ride manufacturer, or by the Roller Coaster DataBase. All park, ride and company names, logos and trademarks belong to their owners and are used only to identify the rides described.</p>
 <h2>Ride rules change: check with the park</h2><p>Height requirements, maximum heights, companion rules, health and accessibility restrictions, opening dates and ride status are set by each park and can change without notice. The figures on this site were correct on the source page on the date shown, but the park's posted rules and ride staff always take priority. Check the park's official website or app before your visit and confirm at the ride entrance.</p>
-<h2>No safety or medical advice</h2><p>Nothing on this site is safety, medical or professional advice. Descriptions of intensity, "who it suits" and seat suggestions are general opinions to help planning. Riders with health conditions, pregnancy, injuries or other concerns should follow the park's posted warnings and consult a doctor.</p>
+<h2>No safety or medical advice</h2><p>Nothing on this site is safety, medical or professional advice. The height checker reports only whether an entered height matches a published park height rule; it is not permission, eligibility, or safety to ride. Intensity and “who it suits” text that depended on RCDB data is on legal hold. Riders with health conditions, pregnancy, injuries or other concerns should follow the park's posted warnings and consult a doctor.</p>
 <h2>Accuracy and corrections</h2><p>We cite our sources and leave out what we cannot verify, but errors can happen. Please <a href="/contact/">report errors</a> and we will correct verified mistakes promptly.</p>
 <h2>Limitation of liability</h2><p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for any loss or injury arising from reliance on this site. See our <a href="/terms/">terms of use</a>.</p>'''),
     "/image-policy/": ("Image Policy", f'''<p>Last updated {date_h(IMAGE_POLICY_ADDED)}.</p>

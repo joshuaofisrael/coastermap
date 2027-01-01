@@ -1,0 +1,12 @@
+{
+  "LEGAL_HOLD_RCDB": true,
+  "checked": "2027-01-01",
+  "rcdb_terms_url": "https://rcdb.com/tou.htm",
+  "reason": "No written commercial permission found for constructing a website/database from RCDB content.",
+  "hold_path": "/_legal_hold/rcdb_source/",
+  "permitted_outputs": [
+    "official park height rules",
+    "assets/official-coaster-height-requirements.csv",
+    "height checker rule-match results"
+  ]
+}

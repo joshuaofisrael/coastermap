@@ -1,3 +1,5 @@
 __pycache__/
 *.py[cod]
 *.pyc
+_build/legal_tests/node_modules/
+_build/legal_tests/package-lock.json

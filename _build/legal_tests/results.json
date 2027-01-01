@@ -1,0 +1,515 @@
+{
+  "generatedAt": "2027-01-01T02:39:37.879Z",
+  "note": "Real geo-IP cannot be simulated; EEA-like uses de-DE + Europe/Berlin only.",
+  "local": {
+    "us": {
+      "base": "http://127.0.0.1:8765",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "headers": {},
+      "steps": [
+        {
+          "name": "first_load_before_interaction",
+          "trackingRequests": [],
+          "allRequestCount": 6,
+          "label": "first_load_before_interaction",
+          "cookies": [],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_reject",
+          "trackingRequests": [],
+          "allRequestCount": 0,
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {
+            "cm_cookie_consent": "rejected"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_withdraw",
+          "trackingRequests": [],
+          "allRequestCount": 0,
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {
+            "cm_cookie_consent": "rejected"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_accept",
+          "trackingRequests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798771183171&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=2075485899.1798771183&frm=0&ngs=1&pscdl=denied&rcb=18&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120385422~121049589~125040403~125040411&sid=1798771183&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=753"
+          ],
+          "allRequestCount": 8,
+          "label": "after_accept",
+          "cookies": [
+            {
+              "name": "_ga_CWQBJQ6YZY",
+              "value": "GS2.1.s1798771183$o1$g0$t1798771183$j60$l0$h0",
+              "domain": "127.0.0.1",
+              "path": "/",
+              "expires": 1833331183.322306,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "_ga",
+              "value": "GA1.1.2075485899.1798771183",
+              "domain": "127.0.0.1",
+              "path": "/",
+              "expires": 1833331183.322598,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "localStorage": {
+            "cm_cookie_consent": "accepted"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ],
+      "opts": {}
+    },
+    "eeaLike": {
+      "base": "http://127.0.0.1:8765",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "headers": {},
+      "steps": [
+        {
+          "name": "first_load_before_interaction",
+          "trackingRequests": [],
+          "allRequestCount": 6,
+          "label": "first_load_before_interaction",
+          "cookies": [],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_reject",
+          "trackingRequests": [],
+          "allRequestCount": 0,
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {
+            "cm_cookie_consent": "rejected"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_withdraw",
+          "trackingRequests": [],
+          "allRequestCount": 0,
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {
+            "cm_cookie_consent": "rejected"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_accept",
+          "trackingRequests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798771189653&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=2138092481.1798771190&frm=0&ngs=1&pscdl=denied&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616986~115938466~115938468~120385423~121049589~124411063~124896445~125040403~125040411&sid=1798771189&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=734"
+          ],
+          "allRequestCount": 8,
+          "label": "after_accept",
+          "cookies": [
+            {
+              "name": "_ga_CWQBJQ6YZY",
+              "value": "GS2.1.s1798771189$o1$g0$t1798771189$j60$l0$h0",
+              "domain": "127.0.0.1",
+              "path": "/",
+              "expires": 1833331189.799398,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "_ga",
+              "value": "GA1.1.2138092481.1798771190",
+              "domain": "127.0.0.1",
+              "path": "/",
+              "expires": 1833331189.799914,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "localStorage": {
+            "cm_cookie_consent": "accepted"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ],
+      "opts": {}
+    },
+    "gpc": {
+      "base": "http://127.0.0.1:8765",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "headers": {
+        "Sec-GPC": "1"
+      },
+      "steps": [
+        {
+          "name": "first_load_before_interaction",
+          "trackingRequests": [],
+          "allRequestCount": 6,
+          "label": "first_load_before_interaction",
+          "cookies": [],
+          "localStorage": {
+            "cm_cookie_consent": "rejected"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_reject",
+          "trackingRequests": [],
+          "allRequestCount": 0,
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {
+            "cm_cookie_consent": "rejected"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_withdraw",
+          "trackingRequests": [],
+          "allRequestCount": 0,
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {
+            "cm_cookie_consent": "rejected"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "name": "after_accept",
+          "trackingRequests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798771196371&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=946808384.1798771197&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938466~115938469~120385423~121049589~125040403~125040411&sid=1798771196&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=1020"
+          ],
+          "allRequestCount": 8,
+          "label": "after_accept",
+          "cookies": [
+            {
+              "name": "_ga",
+              "value": "GA1.1.946808384.1798771197",
+              "domain": "127.0.0.1",
+              "path": "/",
+              "expires": 1833331196.551651,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "_ga_CWQBJQ6YZY",
+              "value": "GS2.1.s1798771196$o1$g0$t1798771196$j60$l0$h0",
+              "domain": "127.0.0.1",
+              "path": "/",
+              "expires": 1833331196.565777,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "localStorage": {
+            "cm_cookie_consent": "accepted"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ],
+      "opts": {
+        "simulateGPC": true
+      }
+    }
+  },
+  "live": {
+    "us": {
+      "base": "https://coastermap.com",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "headers": {},
+      "steps": [
+        {
+          "name": "first_load_before_interaction",
+          "trackingRequests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-CWQBJQ6YZY&gtm=45je6cg1v9287781322za208zd9287781322xf1&_p=1798771197804&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=205159478.1798771198&frm=0&ngs=1&pscdl=noapi&rcb=12&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120385423~121049589~124896446~125040403~125040411&sid=1798771197&sct=1&seg=0&dl=https%3A%2F%2Fcoastermap.com%2F&dt=Coaster%20Map%3A%20Roller%20Coaster%20Height%20Requirements%2C%20Stats%20%26%20Maps&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=293"
+          ],
+          "allRequestCount": 8,
+          "label": "first_load_before_interaction",
+          "cookies": [
+            {
+              "name": "_ga_CWQBJQ6YZY",
+              "value": "GS2.1.s1798771197$o1$g0$t1798771197$j60$l0$h0",
+              "domain": ".coastermap.com",
+              "path": "/",
+              "expires": 1833331197.913841,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "_ga",
+              "value": "GA1.1.205159478.1798771198",
+              "domain": ".coastermap.com",
+              "path": "/",
+              "expires": 1833331197.914155,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "localStorage": {},
+          "bannerVisible": 0,
+          "acceptCount": 0,
+          "rejectCount": 0,
+          "cookieSettings": 0
+        },
+        {
+          "name": "after_reject",
+          "trackingRequests": [],
+          "allRequestCount": 0,
+          "label": "after_reject",
+          "cookies": [
+            {
+              "name": "_ga_CWQBJQ6YZY",
+              "value": "GS2.1.s1798771197$o1$g0$t1798771197$j60$l0$h0",
+              "domain": ".coastermap.com",
+              "path": "/",
+              "expires": 1833331197.913841,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "_ga",
+              "value": "GA1.1.205159478.1798771198",
+              "domain": ".coastermap.com",
+              "path": "/",
+              "expires": 1833331197.914155,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "localStorage": {},
+          "bannerVisible": 0,
+          "acceptCount": 0,
+          "rejectCount": 0,
+          "cookieSettings": 0
+        },
+        {
+          "name": "after_withdraw",
+          "trackingRequests": [],
+          "allRequestCount": 0,
+          "label": "after_withdraw",
+          "cookies": [
+            {
+              "name": "_ga_CWQBJQ6YZY",
+              "value": "GS2.1.s1798771197$o1$g0$t1798771197$j60$l0$h0",
+              "domain": ".coastermap.com",
+              "path": "/",
+              "expires": 1833331197.913841,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "_ga",
+              "value": "GA1.1.205159478.1798771198",
+              "domain": ".coastermap.com",
+              "path": "/",
+              "expires": 1833331197.914155,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "localStorage": {},
+          "bannerVisible": 0,
+          "acceptCount": 0,
+          "rejectCount": 0,
+          "cookieSettings": 0
+        },
+        {
+          "name": "after_accept",
+          "trackingRequests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-CWQBJQ6YZY"
+          ],
+          "allRequestCount": 7,
+          "label": "after_accept",
+          "cookies": [
+            {
+              "name": "_ga",
+              "value": "GA1.1.205159478.1798771198",
+              "domain": ".coastermap.com",
+              "path": "/",
+              "expires": 1833331202.34636,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "_ga_CWQBJQ6YZY",
+              "value": "GS2.1.s1798771197$o1$g1$t1798771202$j55$l0$h0",
+              "domain": ".coastermap.com",
+              "path": "/",
+              "expires": 1833331202.346215,
+              "httpOnly": false,
+              "secure": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "localStorage": {},
+          "bannerVisible": 0,
+          "acceptCount": 0,
+          "rejectCount": 0,
+          "cookieSettings": 0
+        }
+      ],
+      "opts": {}
+    }
+  },
+  "axe": [
+    {
+      "url": "http://127.0.0.1:8765/",
+      "withBanner": [],
+      "afterReject": []
+    },
+    {
+      "url": "http://127.0.0.1:8765/height-checker/",
+      "withBanner": [],
+      "afterReject": []
+    },
+    {
+      "url": "http://127.0.0.1:8765/privacy/",
+      "withBanner": [],
+      "afterReject": []
+    }
+  ],
+  "links": [
+    {
+      "url": "http://127.0.0.1:8765/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/height-checker/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/privacy/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/terms/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/disclaimer/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/copyright/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/contact/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/credits/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/methodology/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/ad-disclosure/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/image-policy/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/parks/cedar-point/raptor/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/quiz/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/map/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/official-coaster-height-requirements.csv",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/consent.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/legal-hold.json",
+      "status": 200
+    }
+  ],
+  "heightChecker": {
+    "hasMatchLabel": true,
+    "hasCanRide": false,
+    "hasPermissionClaim": false,
+    "hasFailClosed": true,
+    "snippet": "Compared at 54 in (137.2 cm): results are published-rule matches only, not permission or safety to ride.\n\nMatches published ride-alone height rule (18)\nRaptor (Cedar Point, published min 54 in)\nRougarou (Cedar Point, published min 54 in)\nMagnum XL-200 (Cedar Point, published min 48 in)\nBlue Streak (Cedar Point, published min 48 in)\nCorkscrew (Cedar Point, published min 48 in)\nGemini (Cedar Point, published min 48 in)\nWilderness Run (Cedar Point, published min 36 in)\nWoodstock Express (Cedar Poin"
+  }
+}
