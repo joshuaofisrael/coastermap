@@ -6,6 +6,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
 
 ## Tools
 - [Ride height checker](https://coastermap.com/height-checker/)
+- [Family park planner](https://coastermap.com/tools/family-park-planner/)
 - [Official height requirements CSV](https://coastermap.com/assets/official-coaster-height-requirements.csv)
 - [Coaster map](https://coastermap.com/map/)
 - [Which coaster should you ride? quiz](https://coastermap.com/quiz/)
@@ -14,11 +15,13 @@ Not affiliated with any park. Ride rules change; confirm with the park.
 
 ## Guides
 - [Roller coasters a 36-inch (91 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-36-inch-kids/): What a 36-inch (91 cm) rider can ride, park by park.
+- [Roller coasters a 38-inch (97 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-38-inch-kids/): What a 38-inch (97 cm) rider can ride, park by park.
 - [Roller coasters a 40-inch (102 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-40-inch-kids/): What a 40-inch (102 cm) rider can ride, park by park.
 - [Roller coasters a 42-inch (107 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-42-inch-kids/): What a 42-inch (107 cm) rider can ride, park by park.
 - [Roller coasters a 44-inch (112 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-44-inch-kids/): What a 44-inch (112 cm) rider can ride, park by park.
 - [Roller coasters a 46-inch (117 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-46-inch-kids/): What a 46-inch (117 cm) rider can ride, park by park.
 - [Roller coasters a 48-inch (122 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-48-inch-kids/): What a 48-inch (122 cm) rider can ride, park by park.
+- [Roller coasters a 52-inch (132 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-52-inch-kids/): What a 52-inch (132 cm) rider can ride, park by park.
 - [Roller coasters a 54-inch (137 cm) child can ride](https://coastermap.com/guides/roller-coasters-for-54-inch-kids/): What a 54-inch (137 cm) rider can ride, park by park.
 - [Roller coasters shorter kids can ride with an adult](https://coastermap.com/guides/roller-coasters-kids-can-ride-with-an-adult/): Companion height rules at every park.
 - [Tallest roller coasters](https://coastermap.com/guides/tallest-roller-coasters/): Top 25 by height.
@@ -71,6 +74,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
 - [Roller coasters in Israel](https://coastermap.com/guides/roller-coasters-in-israel/): 6 coasters at 2 parks.
 - [Roller coasters in Russia](https://coastermap.com/guides/roller-coasters-in-russia/): 20 coasters at 4 parks.
 - [Theme parks with the most roller coasters](https://coastermap.com/guides/theme-parks-with-the-most-roller-coasters/): Ranked by number of coasters, with leaders by region.
+- [Intamin Accelerator Coasters](https://coastermap.com/guides/intamin-accelerator-coaster/): 10 launched rides with top hats.
 - [What is a wooden roller coaster?](https://coastermap.com/guides/what-is-a-wooden-roller-coaster/): 130 examples, with height rules.
 - [What is a hybrid roller coaster?](https://coastermap.com/guides/what-is-a-hybrid-roller-coaster/): 53 examples, with height rules.
 - [What is a launch coaster?](https://coastermap.com/guides/what-is-a-launch-coaster/): 86 examples, with height rules.
@@ -91,6 +95,7 @@ Not affiliated with any park. Ride rules change; confirm with the park.
 - [How do roller coasters stay on the track?](https://coastermap.com/guides/how-do-roller-coasters-stay-on-the-track/): Road, upstop and side friction wheels.
 - [How do roller coaster launches work?](https://coastermap.com/guides/how-do-roller-coaster-launches-work/): LSM, LIM, hydraulic and tyre launches.
 - [How do roller coaster brakes work?](https://coastermap.com/guides/how-do-roller-coaster-brakes-work/): Friction, magnetic, trim and block brakes.
+- [How roller coaster block zones keep trains apart](https://coastermap.com/guides/how-roller-coaster-block-zones-work/): One train per block, sensors and fail safe stops.
 - [How do roller coaster restraints work?](https://coastermap.com/guides/how-do-roller-coaster-restraints-work/): Lap bars, OTSRs, vests and fit.
 - [Best seat on a roller coaster](https://coastermap.com/guides/best-seat-on-a-roller-coaster/): Front vs middle vs back, with the physics.
 - [Roller coaster height requirements explained](https://coastermap.com/guides/roller-coaster-height-requirements-explained/): How parks measure, and what to do near the line.
