@@ -47,3 +47,10 @@ footer.site{background:var(--navy);color:#f1f1f6;padding:1.5rem 0;margin-top:2re
 .check-another h2,.cite-box h2{margin:.1rem 0 .4rem;font-size:1.15rem}
 .ca-links{display:flex;flex-wrap:wrap;gap:.35rem .55rem;margin:.4rem 0 0;font-weight:600}
 @media (max-width:560px){.rel-thumb,.rel-thumb svg{width:72px;height:48px}.next-reads-list{grid-template-columns:1fr}}
+
+/* Site pass 30 Dec 2026: guides index grouped as cards */
+.guide-group{background:#fff;border:1px solid #e4dccb;border-radius:14px;padding:1rem 1.15rem 1.1rem;margin:1rem 0;box-shadow:0 2px 8px rgb(20 30 50 / 5%)}
+.guide-group h2{margin-top:0;padding-bottom:.35rem;border-bottom:3px solid #f5a623}
+.guide-group ul{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.55rem}
+@media (min-width:48rem){.guide-group ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guide-group li{background:#fffaf0;border:1px solid #efe4cc;border-left:4px solid #f5a623;border-radius:8px;padding:.5rem .7rem}
